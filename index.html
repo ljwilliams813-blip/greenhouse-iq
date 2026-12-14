@@ -1194,9 +1194,9 @@ function calculatorHtml(entry, calcSpec, dims){
     <div class="calc-error" data-calc-error role="alert"></div>
     <div class="calc-results">${result.lines.map(l=>`<div><span>${esc(l.label)}</span><strong>${esc(l.value)}</strong></div>`).join("")}</div>
     <p class="formula"><strong>Example numbers:</strong> the starting numbers are examples so you can see how it works. Change them to your own.</p>
-    <p class="formula">${esc((CALC_GUIDANCE[type]||{}).unknown||"")}</p>
-    <p class="formula"><strong>What this means:</strong> ${esc((CALC_GUIDANCE[type]||{}).meaning||"")}</p>
-    <p class="formula"><strong>Not included:</strong> ${esc((CALC_GUIDANCE[type]||{}).excluded||"")}</p>
+    <p class="formula">${esc((CALC_GUIDANCE[calcSpec.type]||{}).unknown||"")}</p>
+    <p class="formula"><strong>What this means:</strong> ${esc((CALC_GUIDANCE[calcSpec.type]||{}).meaning||"")}</p>
+    <p class="formula"><strong>Not included:</strong> ${esc((CALC_GUIDANCE[calcSpec.type]||{}).excluded||"")}</p>
     <p class="formula">${esc(def.formula)}</p>
     <button class="btn small ghost" data-calc-reset>Reset example values</button>
     <button class="btn small secondary" data-read-calc>Read result aloud</button>
