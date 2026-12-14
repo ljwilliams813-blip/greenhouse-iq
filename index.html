@@ -182,6 +182,28 @@ html[data-theme="dark"] .calc-error{background:#3a2320;color:#f0c4bd;border-colo
 .glossary{background:var(--card2);border:1px dashed var(--sage);border-radius:14px;padding:13px 15px;margin:13px 0}
 .glossary p{margin:6px 0}
 .buying-box{background:var(--sage-soft);border:1px solid var(--sage);border-radius:14px;padding:13px 15px;margin:12px 0;line-height:1.55}
+.onboarding{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,var(--bg),var(--bg2));display:none;overflow:auto}
+.onboarding.open{display:flex;align-items:center;justify-content:center;padding:22px 16px calc(22px + env(safe-area-inset-bottom))}
+body.onboarding-active header,body.onboarding-active main,body.onboarding-active .composer{display:none !important}
+.onboard-card{width:min(560px,100%);background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:34px 30px;text-align:center}
+.onboard-brand{font-family:Georgia,serif;font-size:30px;margin:0;color:var(--ink)}
+.onboard-sub-brand{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--forest2);font-weight:700;margin:6px 0 22px}
+.onboard-card h2{font-family:Georgia,serif;font-size:28px;margin:8px 0 10px;line-height:1.2}
+.onboard-card .sub{color:var(--muted);line-height:1.6;font-size:16.5px}
+.step-dots{display:flex;gap:8px;justify-content:center;margin:20px 0 4px}
+.step-dots span{width:10px;height:10px;border-radius:999px;background:var(--line)}
+.step-dots span.active{background:var(--forest2);width:28px}
+.step-label{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.onboard-options{display:grid;gap:11px;margin:20px 0}
+.onboard-options button{min-height:56px;border-radius:16px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font-size:17px;font-weight:700;padding:14px}
+.onboard-options button:hover,.onboard-options button.selected{border-color:var(--forest2);background:var(--sage-soft)}
+.onboard-card .field{text-align:left}
+.onboard-card .btn{min-height:56px;font-size:17px;padding:14px 26px;width:100%}
+.onboard-back{background:none;border:0;color:var(--muted);font-size:15px;margin-top:14px;text-decoration:underline;min-height:44px}
+.onboard-points{text-align:left;display:grid;gap:13px;margin:20px 0}
+.onboard-points div{display:flex;gap:12px;align-items:flex-start;line-height:1.55;font-size:16px}
+.onboard-points .step-num{flex:0 0 auto;width:34px;height:34px;border-radius:999px;background:var(--forest2);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+@media(max-width:430px){.onboard-card{padding:26px 20px;border-radius:22px}.onboard-brand{font-size:26px}.onboard-card h2{font-size:24px}}
 .notice{background:var(--sage-soft);border:1px solid var(--line);border-radius:14px;padding:13px 15px;line-height:1.5;font-size:14px;margin:14px 0}
 .hidden{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -259,26 +281,55 @@ html[data-theme="dark"] .calc-error{background:#3a2320;color:#f0c4bd;border-colo
   </div>
 </div>
 
-<div class="overlay" id="onboardOverlay" role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
-  <div class="sheet">
-    <div class="eyebrow">Greenhouse IQ | Powered by Octave</div>
-    <h2 id="onboardTitle">Welcome, Gregory!</h2>
-    <p class="sub">I'm your personal greenhouse research assistant. I'm here to help you bring your greenhouse vision to life, one question at a time.</p>
-    <p class="sub"><strong>What do you prefer to be called?</strong></p>
-    <div class="name-options">
-      <button data-name="Gregory">Gregory</button>
-      <button data-name="Greg">Greg</button>
-      <button id="otherNameBtn">Other preferred name</button>
+<section class="onboarding" id="onboarding" role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
+  <div class="onboard-card">
+    <p class="onboard-brand">Greenhouse IQ</p>
+    <p class="onboard-sub-brand">Powered by Octave</p>
+    <div class="step-label" id="onboardStepLabel">Step 1 of 3</div>
+    <div class="step-dots" id="onboardDots" aria-hidden="true"><span class="active"></span><span></span><span></span></div>
+
+    <div id="onboardStep1">
+      <h2 id="onboardTitle">Welcome, Gregory!</h2>
+      <p class="sub">I'm your personal greenhouse research assistant. I'm here to help you bring your greenhouse vision to life, one question at a time.</p>
+      <p class="sub"><strong>What do you prefer to be called?</strong></p>
+      <div class="onboard-options">
+        <button data-name="Gregory">Gregory</button>
+        <button data-name="Greg">Greg</button>
+        <button id="otherNameBtn">Another name</button>
+      </div>
+      <div class="field hidden" id="otherNameField">
+        <label for="otherName">Type the name you prefer</label>
+        <input type="text" id="otherName" autocomplete="name" placeholder="Your preferred name">
+        <div style="height:12px"></div>
+        <button class="btn" id="saveOtherName">Continue</button>
+      </div>
     </div>
-    <div class="field hidden" id="otherNameField">
-      <label for="otherName">Type the name you prefer</label>
-      <input type="text" id="otherName" autocomplete="name" placeholder="Your preferred name">
-      <div style="height:12px"></div>
-      <button class="btn" id="saveOtherName">Use this name</button>
+
+    <div id="onboardStep2" class="hidden">
+      <h2 id="onboardAppearanceTitle">How should it look?</h2>
+      <p class="sub">Choose the appearance that is easiest on your eyes. You can change this any time in Settings.</p>
+      <div class="onboard-options" id="onboardThemeOptions">
+        <button data-onboard-theme="light">Light mode</button>
+        <button data-onboard-theme="dark">Dark mode</button>
+        <button data-onboard-theme="system">Match my device</button>
+      </div>
+      <button class="btn" id="onboardAppearanceNext">Continue</button>
+      <br><button class="onboard-back" id="onboardBack1">Back</button>
     </div>
-    <div class="notice">This is a zero-cost personal research companion. It searches the greenhouse research already loaded into it, and it can prepare a question for ChatGPT when you want a brand new answer. Your name, conversations, and settings stay in this browser on this device.</div>
+
+    <div id="onboardStep3" class="hidden">
+      <h2 id="onboardStartTitle">You're all set</h2>
+      <p class="sub">Here is how Greenhouse IQ works. No experience needed.</p>
+      <div class="onboard-points">
+        <div><div class="step-num">1</div><div><strong>Ask in your own words.</strong> Type your question, or tap the microphone and speak. Not sure what to ask? Tap that button for ready-made questions.</div></div>
+        <div><div class="step-num">2</div><div><strong>Answers you can adjust.</strong> Calculators have example numbers you can change, and results update right away. Tap Read aloud to hear an answer.</div></div>
+        <div><div class="step-num">3</div><div><strong>Your research is saved.</strong> Tap Previous Research any time to revisit topics, photos, and anything you saved.</div></div>
+      </div>
+      <button class="btn" id="onboardStartBtn">Let's get started</button>
+      <br><button class="onboard-back" id="onboardBack2">Back</button>
+    </div>
   </div>
-</div>
+</section>
 
 <div class="overlay" id="guideOverlay" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
   <div class="sheet">
@@ -1698,7 +1749,7 @@ $("sendBtn").addEventListener("click",()=>askQuestion($("question").value));
 function openOverlay(id){$(id).classList.add("open");}
 function closeOverlay(id){$(id).classList.remove("open");}
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeOverlay(b.dataset.close)));
-document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o && o.id!=="onboardOverlay")o.classList.remove("open");}));
+document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o && true)o.classList.remove("open");}));
 $("researchBtn").addEventListener("click",()=>{renderTopics($("researchSearch").value);openOverlay("researchOverlay");});
 $("historyBtn").addEventListener("click",()=>{renderHistory();openOverlay("historyOverlay");});
 $("settingsBtn").addEventListener("click",()=>{syncSettings();openOverlay("settingsOverlay");});
@@ -1882,20 +1933,47 @@ function welcomeMessage(){
     "<p>I'm here to help you bring your greenhouse vision to life, one question at a time. Ask me about funding, construction, panels, climate control, thermal screens, automation, or where to shop. I will answer from your research library with diagrams, comparisons, and calculators you can adjust.</p>" +
     "<p>For a brand new question outside the library, I will walk you through it step by step and prepare your question for ChatGPT. Nothing is sent without you.</p>"}, false);
 }
-function finishOnboarding(name){
+let onboardStep = 1;
+function showOnboardStep(step){
+  onboardStep = step;
+  [1,2,3].forEach(n=>$("onboardStep"+n).classList.toggle("hidden", n!==step));
+  $("onboardStepLabel").textContent = "Step " + step + " of 3";
+  $("onboardDots").querySelectorAll("span").forEach((d,i)=>d.classList.toggle("active", i===step-1));
+  if(step===3) $("onboardStartTitle").textContent = "You're all set, " + displayName();
+  document.querySelectorAll("[data-onboard-theme]").forEach(b=>
+    b.classList.toggle("selected", b.dataset.onboardTheme===state.themePref));
+  window.scrollTo(0,0);
+}
+function startOnboarding(startStep){
+  document.body.classList.add("onboarding-active");
+  $("onboarding").classList.add("open");
+  showOnboardStep(startStep || 1);
+}
+function completeOnboarding(){
+  state.guideSeen = true; saveState();
+  $("onboarding").classList.remove("open");
+  document.body.classList.remove("onboarding-active");
+  updateGreeting(); renderConversation(); welcomeMessage();
+}
+function chooseOnboardName(name){
   state.name = String(name||"").trim() || "Gregory";
   saveState(); updateGreeting();
-  closeOverlay("onboardOverlay");
-  renderConversation(); welcomeMessage();
-  if(!state.guideSeen){ $("guideIntro").textContent = "Welcome, " + displayName() + ". You do not need to know anything about AI to use this. Here is everything, one step at a time. You can close this and reopen it any time with the Show me how button."; openOverlay("guideOverlay"); }
+  showOnboardStep(2);
 }
-document.querySelectorAll("[data-name]").forEach(b=>b.addEventListener("click",()=>finishOnboarding(b.dataset.name)));
+document.querySelectorAll("[data-name]").forEach(b=>b.addEventListener("click",()=>chooseOnboardName(b.dataset.name)));
 $("otherNameBtn").addEventListener("click",()=>{
   $("otherNameField").classList.remove("hidden");
   $("otherName").focus();
 });
-$("saveOtherName").addEventListener("click",()=>finishOnboarding($("otherName").value));
-$("otherName").addEventListener("keydown",e=>{if(e.key==="Enter")finishOnboarding(e.target.value);});
+$("saveOtherName").addEventListener("click",()=>chooseOnboardName($("otherName").value));
+$("otherName").addEventListener("keydown",e=>{if(e.key==="Enter")chooseOnboardName(e.target.value);});
+document.querySelectorAll("[data-onboard-theme]").forEach(b=>b.addEventListener("click",()=>{
+  state.themePref = b.dataset.onboardTheme; saveState(); applyTheme(); showOnboardStep(2);
+}));
+$("onboardAppearanceNext").addEventListener("click",()=>showOnboardStep(3));
+$("onboardBack1").addEventListener("click",()=>showOnboardStep(1));
+$("onboardBack2").addEventListener("click",()=>showOnboardStep(2));
+$("onboardStartBtn").addEventListener("click",completeOnboarding);
 
 /* Init */
 $("suggestions").innerHTML = SUGGESTIONS.map(q=>`<button class="chip" data-suggest="${esc(q)}">${esc(q)}</button>`).join("");
@@ -1926,10 +2004,17 @@ $("notSureBtn").addEventListener("click",()=>{renderDiscover();openOverlay("disc
 $("guideDoneBtn").addEventListener("click",()=>{state.guideSeen=true;saveState();closeOverlay("guideOverlay");});
 renderTopics("");
 setupMic();
-renderConversation();
-if(!state.name){
-  openOverlay("onboardOverlay");
+const previewOnboarding = new URLSearchParams(location.search).get("preview")==="onboarding";
+if(previewOnboarding){
+  renderConversation();
+  startOnboarding(1);
+} else if(!state.name){
+  startOnboarding(1);
+} else if(!state.guideSeen){
+  renderConversation();
+  startOnboarding(3);
 } else {
+  renderConversation();
   welcomeMessage();
 }
 autoGrow();
