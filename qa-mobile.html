@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Greenhouse IQ mobile QA</title></head>
+<body style="font-family:sans-serif">
+<h1>Mobile layout QA</h1><div id="results">Running...</div>
+<script>
+const widths=[320,375,390,430]; const out=[];
+widths.forEach(w=>{
+  const f=document.createElement("iframe");
+  f.width=w; f.height=700; f.src="./index.html?qa="+w; f.title="width "+w;
+  const h=document.createElement("h2"); h.textContent="Width "+w+"px";
+  document.body.appendChild(h); document.body.appendChild(f);
+  f.onload=()=>setTimeout(()=>{
+    try{
+      const d=f.contentDocument;
+      const sw=d.documentElement.scrollWidth, cw=d.documentElement.clientWidth;
+      const hasGuideBtn=!!d.getElementById("showHowBtn");
+      const hasDiscover=!!d.getElementById("notSureBtn");
+      const hasResearch=!!d.getElementById("researchBtn");
+      out.push(w+"px: clientWidth="+cw+" scrollWidth="+sw+" horizontalOverflow="+(sw>cw+1)+" showHow="+hasGuideBtn+" notSure="+hasDiscover+" research="+hasResearch);
+    }catch(e){ out.push(w+"px: ERROR "+e.message); }
+    document.getElementById("results").innerHTML=out.map(x=>"<p>"+x+"</p>").join("");
+  },1200);
+});
+</script></body></html>

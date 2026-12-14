@@ -111,6 +111,26 @@ html[data-theme="dark"] .round-btn.send{color:#0f2415}
 .overlay.open{display:flex}
 .sheet{background:var(--card);color:var(--ink);width:min(920px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));box-shadow:var(--shadow)}
 @media(min-width:700px){.overlay{align-items:center;padding:22px}.sheet{border-radius:24px}}
+@media(max-width:430px){
+  .topbar-inner{padding:10px 10px;gap:6px}
+  .brand h1{font-size:18px}
+  .brand p{font-size:10px;letter-spacing:.1em}
+  .btn-label{display:none}
+  .icon-btn{min-width:38px;height:38px;padding:0 8px;font-size:15px}
+  main{padding:14px 10px 150px}
+  .hero-body{padding:16px}
+  .hero h2{font-size:25px}
+  .bubble{max-width:98%;padding:14px}
+  .cards,.topic-grid,.photo-grid{grid-template-columns:1fr}
+  .calc-results div{flex-direction:column;gap:1px}
+  .calc-results strong{text-align:left}
+  .composer-inner{padding:9px 9px calc(9px + env(safe-area-inset-bottom))}
+  .round-btn{width:44px;height:44px}
+  .chip{max-width:100%}
+  .sheet{padding:18px 14px calc(20px + env(safe-area-inset-bottom))}
+  table{font-size:13px}
+  th,td{padding:8px}
+}
 .sheet h2{font-family:Georgia,serif;margin:2px 0 8px;font-size:26px}
 .sheet .sub{color:var(--muted);line-height:1.5}
 .sheet-head{display:flex;align-items:flex-start;gap:12px}
@@ -136,6 +156,32 @@ html[data-theme="dark"] .seg button.active{color:#0f2415}
 .name-options{display:grid;gap:10px;margin:18px 0}
 .name-options button{border:1.5px solid var(--line);background:var(--card2);color:var(--ink);border-radius:15px;padding:16px;font-size:18px;font-weight:700;text-align:left}
 .name-options button:hover{border-color:var(--forest2)}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.photo-grid figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.photo-grid img{width:100%;height:190px;object-fit:cover;display:block;background:var(--card2)}
+.photo-grid figcaption{padding:10px 12px;font-size:13px;line-height:1.45;color:var(--muted)}
+.photo-grid figcaption strong{color:var(--ink);display:block;font-size:14px}
+.photo-grid figcaption a{font-size:12px}
+.calc-error{display:none;background:#fbe9e7;color:#7a1f1a;border:1px solid #e5b4ae;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:14px;line-height:1.45}
+html[data-theme="dark"] .calc-error{background:#3a2320;color:#f0c4bd;border-color:#6b3a34}
+.transition-box{background:var(--sage-soft);border:1px solid var(--sage);border-radius:16px;padding:16px;margin-top:12px}
+.transition-box textarea{width:100%;min-height:150px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px;line-height:1.5;resize:vertical}
+.transition-box label{display:block;font-weight:700;margin:12px 0 6px}
+.manual-body{white-space:pre-wrap;word-break:break-word;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;line-height:1.55}
+.guide-list{display:grid;gap:12px;margin:16px 0}
+.guide-item{display:flex;gap:13px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:15px}
+.guide-item .step-num{flex:0 0 auto;width:36px;height:36px;border-radius:999px;background:var(--forest2);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.guide-item h3{margin:2px 0 5px;font-size:17px}
+.guide-item p{margin:0;color:var(--muted);line-height:1.55}
+.question-group{margin:18px 0}
+.question-group h3{font-family:Georgia,serif;margin:0 0 9px;font-size:19px}
+.question-group .chip{display:block;width:100%;margin:8px 0;padding:14px 16px;font-size:16px;border-radius:16px}
+.btn{min-height:48px}
+.chip{min-height:44px}
+.bubble{font-size:16.5px}
+.glossary{background:var(--card2);border:1px dashed var(--sage);border-radius:14px;padding:13px 15px;margin:13px 0}
+.glossary p{margin:6px 0}
+.buying-box{background:var(--sage-soft);border:1px solid var(--sage);border-radius:14px;padding:13px 15px;margin:12px 0;line-height:1.55}
 .notice{background:var(--sage-soft);border:1px solid var(--line);border-radius:14px;padding:13px 15px;line-height:1.5;font-size:14px;margin:14px 0}
 .hidden{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -148,9 +194,9 @@ html[data-theme="dark"] .seg button.active{color:#0f2415}
       <h1>Greenhouse IQ</h1>
       <p>Powered by Octave</p>
     </div>
-    <button class="icon-btn" id="themeToggle" title="Light or dark mode" aria-label="Toggle light and dark mode">&#9790;</button>
-    <button class="icon-btn" id="historyBtn" title="Conversation history" aria-label="Conversation history">&#128339;</button>
-    <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">&#9881;</button>
+    <button class="icon-btn" id="themeToggle" title="Light or dark mode" aria-label="Toggle light and dark mode">&#9790;<span class='btn-label'> Theme</span></button>
+    <button class="icon-btn" id="historyBtn" title="Conversation history" aria-label="Conversation history">&#128339;<span class='btn-label'> History</span></button>
+    <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">&#9881;<span class='btn-label'> Settings</span></button>
   </div>
 </header>
 
@@ -190,7 +236,9 @@ html[data-theme="dark"] .seg button.active{color:#0f2415}
       <p id="greetingSub">Ask a question by typing or speaking. Answers come from your preloaded greenhouse research library, with pictures, diagrams, comparisons, and calculators you can adjust.</p>
       <div class="quick-row">
         <button class="btn" id="researchBtn">Previous Research</button>
-        <button class="btn secondary" id="newChatBtn">New conversation</button>
+        <button class="btn secondary" id="notSureBtn">Not sure what to ask?</button>
+        <button class="btn secondary" id="showHowBtn">Show me how</button>
+        <button class="btn ghost" id="newChatBtn">New conversation</button>
       </div>
       <div class="suggestions" id="suggestions" aria-label="Suggested questions"></div>
     </div>
@@ -207,7 +255,7 @@ html[data-theme="dark"] .seg button.active{color:#0f2415}
       <textarea id="question" rows="1" placeholder="Type or speak your question..."></textarea>
       <button class="round-btn send" id="sendBtn" title="Send question" aria-label="Send question">&#8593;</button>
     </div>
-    <div class="composer-hint" id="composerHint">Answers come from your research library. For brand new questions, use Ask AI in the answer.</div>
+    <div class="composer-hint" id="composerHint">Type or speak a question, or tap "Not sure what to ask?" for ideas. Tap "Show me how" any time you want help.</div>
   </div>
 </div>
 
@@ -215,7 +263,7 @@ html[data-theme="dark"] .seg button.active{color:#0f2415}
   <div class="sheet">
     <div class="eyebrow">Greenhouse IQ | Powered by Octave</div>
     <h2 id="onboardTitle">Welcome, Gregory!</h2>
-    <p class="sub">I'm your personal AI assistant. I'm here to help you bring your greenhouse vision to life, one question at a time.</p>
+    <p class="sub">I'm your personal greenhouse research assistant. I'm here to help you bring your greenhouse vision to life, one question at a time.</p>
     <p class="sub"><strong>What do you prefer to be called?</strong></p>
     <div class="name-options">
       <button data-name="Gregory">Gregory</button>
@@ -229,6 +277,35 @@ html[data-theme="dark"] .seg button.active{color:#0f2415}
       <button class="btn" id="saveOtherName">Use this name</button>
     </div>
     <div class="notice">This is a zero-cost personal research companion. It searches the greenhouse research already loaded into it, and it can prepare a question for ChatGPT when you want a brand new answer. Your name, conversations, and settings stay in this browser on this device.</div>
+  </div>
+</div>
+
+<div class="overlay" id="guideOverlay" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="sheet">
+    <div class="sheet-head"><div><div class="eyebrow">No experience needed</div>
+    <h2 id="guideTitle">Show me how</h2></div>
+    <button class="close-btn" data-close="guideOverlay" aria-label="Close help">&#10005;</button></div>
+    <p class="sub" id="guideIntro">Welcome. You do not need to know anything about AI to use this. Here is everything, one step at a time.</p>
+    <div class="guide-list">
+      <div class="guide-item"><div class="step-num">1</div><div><h3>Ask a question</h3><p>Type your question in the box at the bottom of the screen, in your own words, then tap the round arrow button to send it. Or tap "Not sure what to ask?" and choose a ready-made question.</p></div></div>
+      <div class="guide-item"><div class="step-num">2</div><div><h3>Use the microphone</h3><p>Tap the microphone button at the bottom and speak. Your words will appear in the box so you can check them before sending. If the microphone does not work, typing works just as well, and most phone keyboards have a small microphone key for dictation.</p></div></div>
+      <div class="guide-item"><div class="step-num">3</div><div><h3>Listen to answers</h3><p>Under each answer, tap "Read aloud" to hear it spoken. You can pause, resume, or stop at any time. The voice and speed can be changed in Settings.</p></div></div>
+      <div class="guide-item"><div class="step-num">4</div><div><h3>Use the calculators</h3><p>Calculators have numbers you can change, like width and length. Change a number and the answer updates right away. The starting numbers are examples. If you do not know a measurement yet, leave the example and come back later.</p></div></div>
+      <div class="guide-item"><div class="step-num">5</div><div><h3>Open shopping links</h3><p>Product links open another website in a new tab, so Greenhouse IQ stays open here. Prices shown were checked on the date written next to them. Always confirm the current price, size, and delivery cost on the seller's page before buying.</p></div></div>
+      <div class="guide-item"><div class="step-num">6</div><div><h3>Find previous research</h3><p>Tap "Previous Research" to see the topics already explored for you, like funding, panels, and climate control. Tap any topic to open the full explanation with pictures and calculators.</p></div></div>
+      <div class="guide-item"><div class="step-num">7</div><div><h3>Save useful information</h3><p>Tap "Save research" under an answer to keep it. If ChatGPT gives you a useful answer, you can paste it back into Greenhouse IQ and save it under Previous Research. Everything is stored only on this device.</p></div></div>
+    </div>
+    <button class="btn" id="guideDoneBtn">Got it, let's start</button>
+  </div>
+</div>
+
+<div class="overlay" id="discoverOverlay" role="dialog" aria-modal="true" aria-labelledby="discoverTitle">
+  <div class="sheet">
+    <div class="sheet-head"><div><div class="eyebrow">Pick a question</div>
+    <h2 id="discoverTitle">Not sure what to ask?</h2></div>
+    <button class="close-btn" data-close="discoverOverlay" aria-label="Close questions">&#10005;</button></div>
+    <p class="sub">No problem. Choose any question below and Greenhouse IQ will answer it from your research library. You can always type your own question instead.</p>
+    <div id="discoverGroups"></div>
   </div>
 </div>
 
@@ -260,6 +337,14 @@ html[data-theme="dark"] .seg button.active{color:#0f2415}
     <div id="historyList"></div>
     <div style="height:14px"></div>
     <button class="btn" id="historyNewBtn">Start a new conversation</button>
+  </div>
+</div>
+
+<div class="overlay" id="chatgptOverlay" role="dialog" aria-modal="true" aria-labelledby="chatgptTitle">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="chatgptTitle">Let's explore this further</h2>
+    <button class="close-btn" data-close="chatgptOverlay" aria-label="Close">&#10005;</button></div>
+    <div id="chatgptTransition"></div>
   </div>
 </div>
 
@@ -322,32 +407,33 @@ const CALCULATORS = {
   "thermal-screen": {
     title: "Thermal screen calculator",
     fields: [
-      {key:"widthFt",label:"Width (feet)",def:30},
-      {key:"lengthFt",label:"Length (feet)",def:40},
-      {key:"pricePerSqFt",label:"Price per square foot ($)",def:2.32,step:"0.01"},
+      {key:"widthFt",label:"How wide is your greenhouse? (feet)",def:30},
+      {key:"lengthFt",label:"How long is your greenhouse? (feet)",def:40},
+      {key:"pricePerSqFt",label:"What does one square foot cost? ($)",def:2.32,step:"0.01"},
       {key:"wastePercent",label:"Extra for seams and waste (%)",def:0}
     ],
     formula: "Coverage = width x length. Material to order = coverage x (1 + waste %). Cost = material to order x price per square foot. The $2.32 price is an example from earlier research, not a verified supplier price."
   },
   "greenhouse-area": {
-    title: "Greenhouse size and material calculator",
+    title: "Greenhouse dimension and material calculator",
     fields: [
-      {key:"widthFt",label:"Width (feet)",def:40},
-      {key:"lengthFt",label:"Length (feet)",def:60},
-      {key:"heightFt",label:"Average height (feet)",def:12},
-      {key:"wallHeightFt",label:"Side wall height (feet)",def:8},
-      {key:"wastePercent",label:"Waste and cuts (%)",def:10}
+      {key:"widthFt",label:"How wide is your greenhouse? (feet)",def:40},
+      {key:"lengthFt",label:"How long is your greenhouse? (feet)",def:60},
+      {key:"sidewallHeightFt",label:"How tall are the side walls? (feet)",def:8},
+      {key:"ridgeHeightFt",label:"How tall is the highest point of the roof? (feet)",def:14},
+      {key:"roofPitchDeg",label:"How steep is the roof? (degrees)",def:16.7,step:"0.1"},
+      {key:"wastePercent",label:"Extra material for cuts and mistakes (%)",def:10}
     ],
-    formula: "Floor area = width x length. Volume = floor area x average height. Wall area = 2 x (width + length) x wall height. Roof area is estimated as floor area x 1.15 for a pitched roof. Measure the real roof before ordering."
+    formula: "Assumed roof shape: symmetrical gable roof, ridge centered, no overhangs. Rafter length = square root of ((width/2) squared + (ridge height - sidewall height) squared). Roof area = 2 x rafter length x length. Each gable end = width x sidewall height + half x width x (ridge - sidewall). Volume = cross-section area x length. Roof pitch and ridge height are linked: changing one updates the other. Planning estimates only, not structural engineering specifications."
   },
   "panel-quantity": {
     title: "Panel quantity and cost calculator",
     fields: [
-      {key:"areaSqFt",label:"Area to cover (square feet)",def:1200},
-      {key:"panelWidthFt",label:"Panel width (feet)",def:4},
-      {key:"panelLengthFt",label:"Panel length (feet)",def:8},
-      {key:"wastePercent",label:"Waste and cuts (%)",def:10},
-      {key:"pricePerPanel",label:"Price per panel ($)",def:0,step:"0.01"}
+      {key:"areaSqFt",label:"How much area needs panels? (square feet)",def:1200},
+      {key:"panelWidthFt",label:"How wide is one panel? (feet)",def:4},
+      {key:"panelLengthFt",label:"How long is one panel? (feet)",def:8},
+      {key:"wastePercent",label:"Extra material for cuts and mistakes (%)",def:10},
+      {key:"pricePerPanel",label:"What does one panel cost? ($)",def:0,step:"0.01"}
     ],
     formula: "Panels = area x (1 + waste %) divided by (panel width x panel length), rounded up. Cost = panels x price per panel. Enter a current supplier price to see cost."
   },
@@ -357,7 +443,7 @@ const CALCULATORS = {
       {key:"quantity",label:"Quantity",def:100},
       {key:"unitCost",label:"Cost each ($)",def:10,step:"0.01"},
       {key:"wastePercent",label:"Waste (%)",def:10},
-      {key:"deliveryCost",label:"Delivery ($)",def:0,step:"0.01"}
+      {key:"deliveryCost",label:"Delivery cost ($)",def:0,step:"0.01"}
     ],
     formula: "Total = quantity x (1 + waste %) x cost each, plus delivery."
   },
@@ -366,7 +452,7 @@ const CALCULATORS = {
     fields: [
       {key:"watts",label:"Equipment watts",def:1500},
       {key:"hoursPerDay",label:"Hours run per day",def:12},
-      {key:"daysPerMonth",label:"Days per month",def:30},
+      {key:"daysPerMonth",label:"How many days a month?",def:30},
       {key:"ratePerKwh",label:"Electricity rate ($ per kWh)",def:0.15,step:"0.01"}
     ],
     formula: "kWh per month = watts / 1000 x hours per day x days per month. Monthly cost = kWh x rate. Check your electric bill for your real rate."
@@ -374,8 +460,8 @@ const CALCULATORS = {
   "water": {
     title: "Water usage calculator",
     fields: [
-      {key:"gallonsPerDay",label:"Gallons per day",def:100},
-      {key:"daysPerMonth",label:"Days per month",def:30},
+      {key:"gallonsPerDay",label:"How many gallons of water a day?",def:100},
+      {key:"daysPerMonth",label:"How many days a month?",def:30},
       {key:"ratePerThousandGallons",label:"Water rate ($ per 1,000 gallons)",def:8,step:"0.01"}
     ],
     formula: "Gallons per month = gallons per day x days. Monthly cost = gallons / 1000 x rate."
@@ -388,7 +474,7 @@ const CALCULATORS = {
       {key:"climateCost",label:"Heating, cooling, ventilation ($)",def:6000},
       {key:"electricalCost",label:"Electrical and automation ($)",def:2500},
       {key:"waterCost",label:"Water and irrigation ($)",def:1500},
-      {key:"contingencyPercent",label:"Contingency (%)",def:15}
+      {key:"contingencyPercent",label:"Extra cushion for surprises (%)",def:15}
     ],
     formula: "Subtotal = all cost lines added together. Total = subtotal x (1 + contingency %). These starting numbers are planning examples only. Replace them with real quotes."
   }
@@ -417,20 +503,29 @@ function calculate(type, input) {
     ],spoken:"Coverage is "+fmt(coverage)+" square feet. Estimated cost is "+money(cost)+"."};
   }
   if (type === "greenhouse-area") {
-    const floor = v("widthFt") * v("lengthFt");
-    const volume = floor * v("heightFt");
-    const walls = 2 * (v("widthFt") + v("lengthFt")) * v("wallHeightFt");
-    const roof = floor * 1.15;
-    const glazing = walls + roof;
+    const W=v("widthFt"), L=v("lengthFt"), side=v("sidewallHeightFt"), ridge=v("ridgeHeightFt");
+    const rise = Math.max(0, ridge - side);
+    const floor = W * L;
+    const rafter = Math.sqrt(Math.pow(W/2,2) + Math.pow(rise,2));
+    const roof = 2 * rafter * L;
+    const sideWalls = 2 * L * side;
+    const gableEnds = 2 * (W * side + 0.5 * W * rise);
+    const glazing = sideWalls + gableEnds + roof;
+    const crossSection = W * side + 0.5 * W * rise;
+    const volume = crossSection * L;
     const order = glazing * (1 + v("wastePercent")/100);
+    const pitch = W > 0 ? Math.atan(rise/(W/2)) * 180/Math.PI : 0;
     return {lines:[
+      {label:"Assumed roof shape",value:"Symmetrical gable, no overhangs"},
       {label:"Floor area",value:fmt(floor)+" square feet"},
       {label:"Interior volume",value:fmt(volume)+" cubic feet"},
-      {label:"Wall surface area",value:fmt(walls)+" square feet"},
-      {label:"Roof surface area, estimated",value:fmt(roof)+" square feet"},
+      {label:"Roof pitch from heights",value:fmt(pitch,1)+" degrees"},
+      {label:"Gable roof surface area",value:fmt(roof)+" square feet"},
+      {label:"Side wall area",value:fmt(sideWalls)+" square feet"},
+      {label:"Gable end wall area, both ends",value:fmt(gableEnds)+" square feet"},
       {label:"Walls plus roof",value:fmt(glazing)+" square feet"},
       {label:"Panel material to plan for, with waste",value:fmt(order)+" square feet"}
-    ],spoken:"Floor area is "+fmt(floor)+" square feet. Walls plus roof come to about "+fmt(glazing)+" square feet. With waste, plan for about "+fmt(order)+" square feet of panel material."};
+    ],spoken:"Planning estimate for a symmetrical gable greenhouse. Floor area is "+fmt(floor)+" square feet. Interior volume is about "+fmt(volume)+" cubic feet. Roof area is about "+fmt(roof)+" square feet. Walls plus roof come to about "+fmt(glazing)+" square feet. With waste, plan for about "+fmt(order)+" square feet of panel material. This is not a structural engineering specification."};
   }
   if (type === "panel-quantity") {
     const panelArea = v("panelWidthFt") * v("panelLengthFt");
@@ -478,6 +573,34 @@ function calculate(type, input) {
   return {lines:[],spoken:""};
 }
 
+function validateCalculator(type, input) {
+  input = input || {};
+  const errors = [];
+  const raw = k => Number(input[k]);
+  const checkPositive = (k,label,max) => {
+    if (!Number.isFinite(raw(k)) || raw(k) <= 0) errors.push(label + " must be greater than zero.");
+    else if (max && raw(k) > max) errors.push(label + " looks too large. Check the number.");
+  };
+  if (type === "greenhouse-area") {
+    checkPositive("widthFt","Greenhouse width",500);
+    checkPositive("lengthFt","Greenhouse length",1000);
+    checkPositive("sidewallHeightFt","Sidewall height",60);
+    checkPositive("ridgeHeightFt","Ridge height",80);
+    if (Number.isFinite(raw("ridgeHeightFt")) && Number.isFinite(raw("sidewallHeightFt")) &&
+        raw("ridgeHeightFt") < raw("sidewallHeightFt"))
+      errors.push("Ridge height cannot be lower than sidewall height on a gable roof.");
+    if (!Number.isFinite(raw("roofPitchDeg")) || raw("roofPitchDeg") < 0 || raw("roofPitchDeg") > 60)
+      errors.push("Roof pitch must be between 0 and 60 degrees.");
+    if (!Number.isFinite(raw("wastePercent")) || raw("wastePercent") < 0 || raw("wastePercent") > 50)
+      errors.push("Material waste must be between 0 and 50 percent.");
+  } else {
+    Object.keys(input).forEach(k => {
+      if (!Number.isFinite(Number(input[k])) || Number(input[k]) < 0)
+        errors.push("Check the numbers. Negative or blank values cannot be calculated.");
+    });
+  }
+  return [...new Set(errors)];
+}
 const SUPPLIERS = [
   {name:"Greenhouse Megastore",retailer:"Specialty greenhouse supplier",url:"https://www.greenhousemegastore.com/",note:"Panels, thermal screens, fans, heaters, and greenhouse kits. Check current price and shipping."},
   {name:"Growers Supply",retailer:"Specialty greenhouse supplier",url:"https://www.growerssupply.com/",note:"Commercial greenhouse structures, coverings, climate equipment, and irrigation."},
@@ -487,6 +610,15 @@ const SUPPLIERS = [
   {name:"Costco",retailer:"Warehouse retailer",url:"https://www.costco.com/CatalogSearch?keyword=greenhouse",note:"Seasonal greenhouse kits may appear here. Availability changes."}
 ];
 
+const SPECIFIC_PRODUCTS = {
+  panel8mm: {name:"8mm Clear Twinwall Polycarbonate Panel",retailer:"Greenhouse Megastore",url:"https://www.greenhousemegastore.com/products/polycarbonate-panel-8mm-clear",note:"ThermaGlas twin-wall panel, 4 ft and 6 ft widths. Crating fee added at checkout.",priceNote:"Listed from $205 for 48 in. x 6 ft, pack of 5, when checked Dec 14, 2026. Check current price."},
+  panel16mm: {name:"16mm Clear Triplewall Polycarbonate Panel",retailer:"Greenhouse Megastore",url:"https://www.greenhousemegastore.com/products/16mm-polycarbonate-clear",note:"ThermaGlas triple-wall, 99.5% UV protection, 10-year limited warranty per listing. Ships motor freight with crating.",priceNote:"Listed from $685 for 48 in. x 6 ft, pack of 5, when checked Dec 14, 2026. Check current price."},
+  panelEasyShip: {name:"Easy Ship Twin-Wall Polycarbonate Panels, pack of 5",retailer:"Greenhouse Megastore",url:"https://www.greenhousemegastore.com/collections/plastic-sheets/products/easy-ship-twinwall-polycarbonate?variant=45609247244487",note:"2 ft wide 6mm and 8mm panels that ship ground without crate charges.",priceNote:"8mm 2 x 4 ft pack of 5 listed at $55.16 when checked Dec 14, 2026. Check current price."},
+  aluminet50: {name:"Be Cool Solutions 50% Aluminet Shade Cloth, grommeted panel",retailer:"Greenhouse Megastore",url:"https://www.greenhousemegastore.com/products/50-aluminet-shade-cloth-grommeted-panel",note:"Reflective aluminized screen described by the seller for internal ceiling use or as a moveable thermal screen. Precut and custom sizes.",priceNote:"Listed from $51.15 for 7 x 8 ft when checked Dec 14, 2026. Check current price."},
+  ventilationPackage: {name:"Greenhouse Ventilation Package",retailer:"Greenhouse Megastore",url:"https://www.greenhousemegastore.com/products/greenhouse-ventilation-package?pr_prod_strat=collection_fallback&pr_rec_id=748543af0&pr_rec_pid=7482808369351&pr_ref_pid=7482822983879&pr_seq=uniform",note:"Commercial shutter exhaust fan, motorized aluminum shutter, and single-stage thermostat. Hardwired installation.",priceNote:"Listed from $439 for 12 in. fan with 20 in. shutter when checked Dec 14, 2026. Check current price and CFM sizing."},
+  aluminumShutter: {name:"Greenhouse Aluminum Shutter",retailer:"Greenhouse Megastore",url:"https://www.greenhousemegastore.com/products/aluminum-shutter?variant=42701255475399",note:"Intake or exhaust shutter, can be motorized with an optional kit and connected to a controller.",priceNote:"Listed from $55 for 12 in. when checked Dec 14, 2026. Check current price and CFM rating."},
+  thermostat: {name:"J&D Single Stage Thermostat",retailer:"Greenhouse Megastore",url:"https://www.greenhousemegastore.com/collections/automation-measuring/products/j-d-single-stage-thermostat",note:"Controls a fan, power shutter, heater, or heat lamp. 30 to 110 degree F range, weather resistant enclosure.",priceNote:"Listed at $85 hardwired and $109 with cord when checked Dec 14, 2026. Check current price."}
+};
 const LIBRARY = [
 {
   id:"funding", topic:"Government Funding", num:"Research 01",
@@ -531,7 +663,7 @@ const LIBRARY = [
     ["Wood","Familiar DIY material","Moisture, rot, span and maintenance"],
     ["PVC or light tubing","Cheap for small seasonal tunnels","Not a large permanent structure"]
   ]},
-  calculator:{type:"greenhouse-area",values:{widthFt:30,lengthFt:40,heightFt:12,wallHeightFt:8,wastePercent:10}},
+  calculator:{type:"greenhouse-area",values:{widthFt:30,lengthFt:40,sidewallHeightFt:8,ridgeHeightFt:12,roofPitchDeg:14.9,wastePercent:10}},
   followUps:["How much material would I need for a 40-by-60-foot greenhouse?","What are the key components of greenhouse climate control?","Can I get government funding for a greenhouse in Texas?"]
 },
 {
@@ -556,7 +688,7 @@ const LIBRARY = [
     ["Best for","Appearance, maximum light","Year-round climate control, energy savings"]
   ]},
   calculator:{type:"panel-quantity",values:{areaSqFt:1200,panelWidthFt:4,panelLengthFt:8,wastePercent:10,pricePerPanel:0}},
-  products:SUPPLIERS.slice(0,5),
+  products:[SPECIFIC_PRODUCTS.panel8mm,SPECIFIC_PRODUCTS.panel16mm,SPECIFIC_PRODUCTS.panelEasyShip].concat(SUPPLIERS.slice(0,3)),
   followUps:["Find greenhouse panels I can purchase online","What is a thermal screen and where does it go?","How much material would I need for a 40-by-60-foot greenhouse?"]
 },
 {
@@ -570,7 +702,7 @@ const LIBRARY = [
     {h:"How to compare fairly",body:"Compare price per square foot, not price per sheet, and include delivery. A larger sheet can be cheaper per square foot but harder to handle and cut. Enter the real sheet price below to see your panel count and estimated cost."}
   ],
   calculator:{type:"panel-quantity",values:{areaSqFt:1200,panelWidthFt:4,panelLengthFt:8,wastePercent:10,pricePerPanel:0}},
-  products:SUPPLIERS,
+  products:[SPECIFIC_PRODUCTS.panel8mm,SPECIFIC_PRODUCTS.panel16mm,SPECIFIC_PRODUCTS.panelEasyShip].concat(SUPPLIERS),
   followUps:["Compare glass and 16mm polycarbonate panels","How much material would I need for a 40-by-60-foot greenhouse?","What is a thermal screen and where does it go?"]
 },
 {
@@ -603,6 +735,7 @@ const LIBRARY = [
     ["Control","Temperature sensor, humidity sensor, environmental controller"]
   ]},
   calculator:{type:"electricity",values:{watts:1500,hoursPerDay:12,daysPerMonth:30,ratePerKwh:0.15}},
+  products:[SPECIFIC_PRODUCTS.ventilationPackage,SPECIFIC_PRODUCTS.aluminumShutter,SPECIFIC_PRODUCTS.thermostat],
   followUps:["What is a thermal screen and where does it go?","How much would a thermal screen cost for a 30-by-40-foot greenhouse?","Tell me about greenhouse automation"]
 },
 {
@@ -619,7 +752,7 @@ const LIBRARY = [
   diagram:{type:"thermal",title:"Thermal screen cross-section",caption:"The screen sits below the roof and above the plants. Closed, it traps a layer of air. Retracted, light and rising hot air pass through."},
   chart:{type:"bar",title:"Example thermal screen material cost by size",labels:["20x30 ft","30x40 ft","40x60 ft"],values:[1392,2784,5568],unit:"$ at $2.32/sq ft example",note:"Calculated from the earlier $2.32 per square foot example. Material only, before tracks, motor, installation, and waste."},
   calculator:{type:"thermal-screen",values:{widthFt:30,lengthFt:40,pricePerSqFt:2.32,wastePercent:0}},
-  products:[SUPPLIERS[0],SUPPLIERS[1],SUPPLIERS[4]],
+  products:[SPECIFIC_PRODUCTS.aluminet50,SUPPLIERS[0],SUPPLIERS[1]],
   followUps:["How much would a thermal screen cost for a 30-by-40-foot greenhouse?","What are the key components of greenhouse climate control?","Compare glass and 16mm polycarbonate panels"]
 },
 {
@@ -634,6 +767,7 @@ const LIBRARY = [
   ],
   diagram:{type:"automation",title:"Automation loop",caption:"Sense, decide, act, alert. The loop repeats all day and night."},
   calculator:{type:"electricity",values:{watts:500,hoursPerDay:24,daysPerMonth:30,ratePerKwh:0.15}},
+  products:[SPECIFIC_PRODUCTS.thermostat,SPECIFIC_PRODUCTS.ventilationPackage],
   followUps:["What are the key components of greenhouse climate control?","What is a thermal screen and where does it go?","How much water would a greenhouse use?"]
 },
 {
@@ -645,7 +779,7 @@ const LIBRARY = [
   sections:[
     {h:"Compare the real cost",body:"Delivery for panels and long materials can be the difference between two quotes. Add waste, fasteners, glazing bars, sealant, and returns policy to your comparison. Put real quotes into the budget calculator instead of relying on memory.",bullets:["Specialty suppliers know greenhouse parts and sizing.","Big box stores are convenient for lumber, concrete, electrical, and tools.","Marketplace listings need extra care on thickness, material, and seller quality.","Warehouse kits can be good value when in stock, but sizes and quality vary."]}
   ],
-  products:SUPPLIERS,
+  products:[SPECIFIC_PRODUCTS.panel16mm,SPECIFIC_PRODUCTS.aluminet50,SPECIFIC_PRODUCTS.ventilationPackage].concat(SUPPLIERS),
   calculator:{type:"budget",values:{structureCost:15000,foundationCost:3000,climateCost:6000,electricalCost:2500,waterCost:1500,contingencyPercent:15}},
   followUps:["Find greenhouse panels I can purchase online","How much material would I need for a 40-by-60-foot greenhouse?","Can I get government funding for a greenhouse in Texas?"]
 },
@@ -654,12 +788,12 @@ const LIBRARY = [
   title:"How much material would I need for a 40-by-60-foot greenhouse?",
   short:"Floor area, volume, wall and roof area, and panel material with waste.",
   keywords:"material materials how much 40 by 60 40x60 size square footage volume wall roof area quantity estimate dimensions",
-  summary:"A 40 by 60 foot greenhouse has 2,400 square feet of floor area. Panel material depends on wall height and roof shape. With 8 foot side walls and a pitched roof estimate, walls plus roof come to about 4,360 square feet, and planning with 10 percent waste means about 4,796 square feet of panel material. Change the height and waste below to match your design.",
+  summary:"A 40 by 60 foot greenhouse has 2,400 square feet of floor area. Panel material depends on sidewall height, ridge height, and roof shape. For a symmetrical gable roof with 8 foot sidewalls and a 14 foot ridge, roof area is about 2,506 square feet, walls plus roof come to about 4,346 square feet, interior volume is about 26,400 cubic feet, and planning with 10 percent waste means about 4,780 square feet of panel material. Change the dimensions below to match your design. Planning estimates only, not structural engineering specifications.",
   sections:[
-    {h:"How the estimate works",body:"Floor area is width times length. Wall area is the perimeter times wall height. Roof area is estimated at 1.15 times floor area for a pitched roof, which is a planning estimate only. End walls, gables, doors, vents, and exact roof pitch change the real number, so measure from the final drawings before ordering.",bullets:["Frame material depends on spacing, span, and engineering, not floor area alone.","Foundation material depends on footing design and soil.","Add doors, vents, fans, and screen systems separately in the budget."]}
+    {h:"How the estimate works",body:"The calculator assumes a symmetrical gable roof with the ridge centered and no overhangs. It works out the actual sloped roof area from width, sidewall height, and ridge height, plus side walls, both gable ends, and interior volume. Doors, vents, overhangs, and frame spacing change the real material list, so measure from the final drawings before ordering.",bullets:["Frame material depends on spacing, span, and engineering, not floor area alone.","Foundation material depends on footing design and soil.","Add doors, vents, fans, and screen systems separately in the budget."]}
   ],
   diagram:{type:"frame",title:"What the calculator is measuring",caption:"Floor, walls, roof, and volume. Roof pitch and gable ends change the final material list."},
-  calculator:{type:"greenhouse-area",values:{widthFt:40,lengthFt:60,heightFt:12,wallHeightFt:8,wastePercent:10}},
+  calculator:{type:"greenhouse-area",values:{widthFt:40,lengthFt:60,sidewallHeightFt:8,ridgeHeightFt:14,roofPitchDeg:16.7,wastePercent:10}},
   followUps:["Compare glass and 16mm polycarbonate panels","Find greenhouse panels I can purchase online","What are the key components of greenhouse climate control?"]
 },
 {
@@ -690,42 +824,200 @@ const LIBRARY = [
 }
 ];
 
-const STOP = new Set("the a an and or of to for in on is are be do does can i me my we you your it its this that with from by at as what how much many would should could tell about find get".split(" "));
-function tokens(text) {
-  return String(text||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/)
-    .filter(w => w.length > 2 && !STOP.has(w));
+const STOP = new Set("the a an and or of to for in on is are be do does can i me my we you your it its this that with from by at as what how much many would should could tell about find get please".split(" "));
+const SYNONYMS = {
+  shade:["thermal","screen"], shading:["thermal","screen"], grant:["funding"], grants:["funding"],
+  money:["funding","budget"], glazing:["panels"], sheet:["panels"], sheets:["panels"],
+  poly:["polycarbonate","panels"], covering:["panels"], fan:["ventilation","climate"],
+  fans:["ventilation","climate"], heater:["heating","climate"], heat:["heating"],
+  vent:["ventilation"], vents:["ventilation"], louver:["ventilation","shutter"],
+  louvers:["ventilation","shutter"], shutter:["ventilation"], sensor:["automation"],
+  sensors:["automation"], controller:["automation"], thermostat:["automation","climate"],
+  drip:["irrigation","water"], watering:["irrigation","water"], kit:["sourcing","construction"],
+  supplier:["sourcing"], suppliers:["sourcing"], buy:["sourcing","purchase"],
+  shop:["sourcing","purchase"], permit:["construction","permits"], permits:["construction"],
+  foundation:["construction"], frame:["construction"], framing:["construction"],
+  dimensions:["size","material"], dimension:["size","material"], electricity:["electricity","operating"],
+  power:["electricity"], bill:["operating","cost"], humidity:["climate"],
+  cooling:["climate"], evaporative:["climate","cooling"], roof:["construction","ventilation"],
+  price:["cost","sourcing"], prices:["cost","sourcing"], cheap:["cost","budget"],
+  texas:["funding"], usda:["funding"], eqip:["funding"]
+};
+function stem(w){
+  if(w.length>4 && w.endsWith("ing")) return w.slice(0,-3);
+  if(w.length>3 && w.endsWith("es")) return w.slice(0,-2);
+  if(w.length>3 && w.endsWith("s")) return w.slice(0,-1);
+  return w;
 }
+function tokens(text) {
+  const base = String(text||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/)
+    .filter(w => w.length > 2 && !STOP.has(w));
+  const out = new Set();
+  base.forEach(w=>{
+    out.add(w); out.add(stem(w));
+    (SYNONYMS[w]||[]).forEach(x=>out.add(x));
+    (SYNONYMS[stem(w)]||[]).forEach(x=>out.add(x));
+  });
+  return [...out];
+}
+const GREENHOUSE_TERMS = ["greenhouse","thermal","panel","polycarbonate","glass","climate","ventilation","heating","cooling","humidity","irrigation","funding","eqip","usda","shade","screen","fan","heater","sensor","controller","automation","crop","plant","grow","soil","roof","foundation","permit","tunnel","glazing","louver","shutter","water","budget","material","supplier"];
+const OFF_TOPIC_TERMS = ["recipe","sourdough","football","basketball","movie","song","stock","crypto","dating","horoscope","lottery","homework","essay","resume","flight","hotel","car repair","medical","diagnosis","symptom"];
 function searchLibrary(question, lastTopicId) {
   const q = String(question||"").toLowerCase();
   const words = tokens(question);
   const scored = LIBRARY.map(entry => {
-    let score = 0;
+    let score = 0, hits = 0;
     const title = entry.title.toLowerCase();
     const keys = entry.keywords.toLowerCase();
+    const keyWords = new Set(keys.split(/\s+/).map(stem));
     const body = (entry.summary + " " + entry.sections.map(s => s.h+" "+s.body+" "+(s.bullets||[]).join(" ")).join(" ")).toLowerCase();
     words.forEach(w => {
-      if (title.includes(w)) score += 6;
-      if (keys.split(/\s+/).includes(w)) score += 5;
-      else if (keys.includes(w)) score += 3;
-      if (entry.topic.toLowerCase().includes(w)) score += 4;
-      if (body.includes(w)) score += 1;
+      let hit = false;
+      if (title.includes(w)) {score += 6; hit = true;}
+      if (keyWords.has(stem(w))) {score += 5; hit = true;}
+      else if (keys.includes(w)) {score += 3; hit = true;}
+      if (entry.topic.toLowerCase().includes(w)) {score += 4; hit = true;}
+      if (body.includes(w)) {score += 1; hit = true;}
+      if (hit) hits++;
     });
-    if (q.includes("thermal screen")) score += entry.id === "thermal" ? 30 : 0;
+    if (q.includes("thermal screen") || q.includes("shade screen")) score += entry.id === "thermal" ? 30 : 0;
     if (q.includes("climate control")) score += entry.id === "climate" ? 30 : 0;
-    if (q.includes("government funding") || q.includes("funding") || q.includes("eqip") || q.includes("usda")) score += entry.id === "funding" ? 30 : 0;
+    if (q.includes("government funding") || q.includes("funding") || q.includes("eqip") || q.includes("usda") || q.includes("grant")) score += entry.id === "funding" ? 30 : 0;
     if ((q.includes("glass") && q.includes("polycarbonate")) || q.includes("16mm")) score += entry.id === "panels" ? 30 : 0;
     if ((q.includes("purchase") || q.includes("buy") || q.includes("shop")) && q.includes("panel")) score += entry.id === "buy-panels" ? 30 : 0;
     if (q.includes("material") && /\d+\s*(by|x|-by-)\s*\d+/.test(q)) score += entry.id === "size-materials" ? 30 : 0;
-    if (lastTopicId && entry.id === lastTopicId && words.length <= 6) score += 8;
-    return {entry, score};
+    if (lastTopicId && entry.id === lastTopicId && words.length <= 8) score += 6;
+    return {entry, score, hits};
   }).sort((a,b) => b.score - a.score);
   return scored;
+}
+function classifyQuestion(question, lastTopicId) {
+  const q = String(question||"").toLowerCase();
+  const results = searchLibrary(question, lastTopicId);
+  const top = results[0], second = results[1];
+  const hasGreenhouseTerm = GREENHOUSE_TERMS.some(t=>q.includes(t));
+  const offTopic = OFF_TOPIC_TERMS.some(t=>q.includes(t));
+  const suggestions = results.filter(r=>r.score>0).slice(0,3).map(r=>r.entry);
+  const purchaseIntent = /(buy|purchase|shop|order|where can i get|find .*online)/.test(q);
+  if (!purchaseIntent && top && top.entry.id === "buy-panels") {
+    const panels = results.find(r=>r.entry.id==="panels");
+    if (panels && panels.score > 0) return {kind:"answer", entry:panels.entry, suggestions:suggestions};
+  }
+  const followUpPattern = /^(how much|how many|where|why|when|what about|tell me more|and|so)\b/.test(q) || q.includes("does it cost") || q.includes("how much is it");
+  if (lastTopicId && followUpPattern && tokens(question).length <= 8) {
+    const ctx = LIBRARY.find(e=>e.id===lastTopicId);
+    if (ctx) return {kind:"answer", entry:ctx, suggestions:suggestions};
+  }
+  if (offTopic && !hasGreenhouseTerm) return {kind:"nomatch", entry:null, suggestions:[]};
+  if (!top || top.score < 12 || top.hits < 2) {
+    return {kind:"nomatch", entry:null, suggestions: hasGreenhouseTerm ? suggestions : []};
+  }
+  const closeCall = second && second.score >= top.score - 4 && second.score >= 16;
+  const vague = tokens(question).length <= 3 && !/\d/.test(q);
+  if ((closeCall && vague) || (top.score < 20 && vague)) {
+    return {kind:"clarify", entry:null, suggestions:results.slice(0,3).map(r=>r.entry)};
+  }
+  return {kind:"answer", entry:top.entry, suggestions:suggestions};
 }
 function extractDimensions(question) {
   const m = String(question||"").toLowerCase().match(/(\d+(?:\.\d+)?)\s*(?:-by-|by|x|×)\s*(\d+(?:\.\d+)?)/);
   if (!m) return null;
   return {widthFt:Number(m[1]), lengthFt:Number(m[2])};
 }
+const PHOTOS = {
+ "large-greenhouse": {
+  "file": "images/large-greenhouse.jpg",
+  "caption": "Interior of a large high-ceiling commercial glass greenhouse with crop rows, trellis strings, and circulation fans overhead.",
+  "attribution": "Photo: Ventilationfans / Wikimedia Commons, CC BY-SA 3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Greenhouse_ventilation.JPG"
+ },
+ "glass-panels": {
+  "file": "images/glass-panels.jpg",
+  "caption": "Curved glass panes and steel arches of the Great Glasshouse roof glazing.",
+  "attribution": "Photo: Rob Young from United Kingdom / Wikimedia Commons, CC BY 2.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Great_Glasshouse_@_National_Botanic_Garden_Of_Wales_(3706162147).jpg"
+ },
+ "twin-wall-polycarbonate": {
+  "file": "images/twin-wall-polycarbonate.jpg",
+  "caption": "Close-up of a clear 6mm twin-wall polycarbonate sheet with its hollow channels visible along the edge.",
+  "attribution": "Photo: MaterialScience100 / Wikimedia Commons, CC BY-SA 4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Twinwall_Polycarbonate_Sheet.jpg"
+ },
+ "triple-wall-polycarbonate": {
+  "file": "images/triple-wall-polycarbonate.jpg",
+  "caption": "Substitution: an arched greenhouse clad in twin-wall polycarbonate panels, shown because no verified triple-wall close-up was found in the reusable sources searched.",
+  "attribution": "Photo: Waldenhaus Ltd / Wikimedia Commons, CC BY-SA 4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Waldenhaus_SteelRoot_Plot_3.14_greenhouse_17.jpg"
+ },
+ "thermal-screen": {
+  "file": "images/thermal-screen.jpg",
+  "caption": "Shade screen material stretched across the ceiling of a plant nursery greenhouse, with support cables and a hanging axial fan below it.",
+  "attribution": "Photo: Antonio Mette / Wikimedia Commons, CC BY-SA 4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ventilatore_assiale_a_soffitto.jpg"
+ },
+ "thermal-screen-track": {
+  "file": "images/thermal-screen-track.jpg",
+  "caption": "Substitution: shade cloth installed inside a greenhouse on support wires, shown because no verified screen track or motor photo was found in the reusable sources searched.",
+  "attribution": "Photo: Edwin A. Davis, Frank D. Cole / Wikimedia Commons, Public domain",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saran_80_percent_cloth_installed_inside.jpg"
+ },
+ "evaporative-cooling-pad": {
+  "file": "images/evaporative-cooling-pad.jpg",
+  "caption": "Substitution: the pad and grille front of a portable evaporative cooler, shown because no verified greenhouse pad-wall photo was found in the reusable sources searched.",
+  "attribution": "Photo: TaurusEmerald / Wikimedia Commons, CC BY-SA 4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hessaire_MC92V_Evaporative_Cooler.jpg"
+ },
+ "exhaust-fan": {
+  "file": "images/exhaust-fan.jpg",
+  "caption": "A large greenhouse exhaust vent fan with red blades, motor, belt drive, and louver slats behind it.",
+  "attribution": "Photo: Dwight Sipler from Stow, MA, USA / Wikimedia Commons, CC BY 2.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Greenhouse_Vent_Fan_(2737319720).jpg"
+ },
+ "intake-louver": {
+  "file": "images/intake-louver.jpg",
+  "caption": "Substitution: close-up of industrial air damper louvers, shown because no verified greenhouse intake louver photo was found in the reusable sources searched.",
+  "attribution": "Photo: P199 / Wikimedia Commons, Public domain",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Air_damper.JPG"
+ },
+ "circulation-fan": {
+  "file": "images/circulation-fan.jpg",
+  "caption": "A white horizontal airflow circulation fan hanging above crop rows inside a large greenhouse.",
+  "attribution": "Photo: Ventilationfans / Wikimedia Commons, CC0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Greenhouse_fan.JPG"
+ },
+ "roof-vent": {
+  "file": "images/roof-vent.jpg",
+  "caption": "Close-up of an automatic roof vent opener mechanism on a twin-wall polycarbonate greenhouse roof panel.",
+  "attribution": "Photo: Waldenhaus Ltd / Wikimedia Commons, CC BY-SA 4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Waldenhaus_SteelRoot_greenhouse_13.jpg"
+ },
+ "greenhouse-heater": {
+  "file": "images/greenhouse-heater.jpg",
+  "caption": "A Modine unit heater mounted inside a nursery greenhouse with plants below it.",
+  "attribution": "Photo: Ixfd64 / Wikimedia Commons, CC BY-SA 4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modine_radiator.jpg"
+ },
+ "environmental-controller": {
+  "file": "images/environmental-controller.jpg",
+  "caption": "Substitution: a touch-screen programmable thermostat control panel, shown because no verified greenhouse climate controller photo was found in the reusable sources searched.",
+  "attribution": "Photo: Flarn2006 / Wikimedia Commons, CC BY-SA 3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_touch-screen_programmable_thermostat.jpg"
+ },
+ "sensors": {
+  "file": "images/sensors.jpg",
+  "caption": "A THS-3 relative humidity and air temperature sensor in a white louvered radiation shield at a weather station.",
+  "attribution": "Photo: Famartin / Wikimedia Commons, CC BY-SA 4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025-03-10_12_31_42_The_THS-3_Relative_Humidity_-_Air_Temperature_Sensor_of_the_Wallkill_River_NWR_Remote_Automated_Weather_Station_(RAWS)_within_the_Wallkill_River_National_Wildlife_Refuge_in_Vernon_Township,_Sussex_County,_New_Jersey.jpg"
+ },
+ "irrigation": {
+  "file": "images/irrigation.jpg",
+  "caption": "Close-up of a drip irrigation emitter releasing a drop over expanded clay and rockwool growing media.",
+  "attribution": "Photo: Alan.ca / Wikimedia Commons, Public domain",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Drip_emitter.jpg"
+ }
+};
+const ENTRY_PHOTOS = {"funding": ["large-greenhouse"], "construction": ["large-greenhouse", "roof-vent"], "panels": ["glass-panels", "twin-wall-polycarbonate", "triple-wall-polycarbonate"], "buy-panels": ["twin-wall-polycarbonate", "triple-wall-polycarbonate", "glass-panels"], "climate": ["evaporative-cooling-pad", "exhaust-fan", "intake-louver", "circulation-fan", "roof-vent", "greenhouse-heater"], "thermal": ["thermal-screen", "thermal-screen-track"], "automation": ["environmental-controller", "sensors", "irrigation"], "sourcing": ["large-greenhouse", "exhaust-fan"], "size-materials": ["large-greenhouse"], "budget-operating": ["greenhouse-heater", "circulation-fan"], "water": ["irrigation", "sensors"]};
+LIBRARY.forEach(e=>{ if(ENTRY_PHOTOS[e.id]) e.photos = ENTRY_PHOTOS[e.id].map(slug=>PHOTOS[slug]).filter(Boolean); });
 // === PURE LOGIC END ===
 
 const STORE_KEY = "greenhouse-iq-v1";
@@ -737,10 +1029,10 @@ function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2
 let state = loadState();
 function defaultState(){
   return {name:"",themePref:"system",voiceURI:"",voiceRate:1,autoRead:false,
-    conversations:[],currentId:"",saved:[],calcValues:{},lastTopicId:""};
+    conversations:[],currentId:"",saved:[],calcValues:{},lastTopicId:"",manualResearch:[],guideSeen:false};
 }
 function loadState(){
-  try{const raw=localStorage.getItem(STORE_KEY);if(raw)return Object.assign(defaultState(),JSON.parse(raw));}catch(e){}
+  try{const raw=localStorage.getItem(STORE_KEY);if(raw){const merged=Object.assign(defaultState(),JSON.parse(raw));if(!Array.isArray(merged.manualResearch))merged.manualResearch=[];return merged;}}catch(e){}
   return defaultState();
 }
 function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){}}
@@ -869,6 +1161,15 @@ function chartSvg(chart){
   </svg>`;
 }
 
+const CALC_GUIDANCE = {
+  "greenhouse-area":{meaning:"This tells you how much panel material to plan for and how much air is inside, which helps size fans and heaters.",excluded:"It does not include the frame, doors, vents, foundation, delivery, or labor.",unknown:"Do not know a measurement yet? Leave the example numbers and change them when you measure or choose a size. Feet are measured with a tape measure, sidewall height is ground to where the roof starts, and ridge height is ground to the very top."},
+  "thermal-screen":{meaning:"This estimates the screen material cost for the area you entered.",excluded:"It does not include tracks, cables, motors, installation, or delivery.",unknown:"Do not know the price yet? Leave the example price to see the math, then replace it with a supplier quote."},
+  "panel-quantity":{meaning:"This tells you how many whole panels to plan for, rounded up, with extra for cuts.",excluded:"It does not include framing, fasteners, sealant, crating, delivery, or labor.",unknown:"Do not know your area yet? Use the greenhouse size calculator first, then bring that number here."},
+  "material-cost":{meaning:"This adds up material, delivery, and other costs into one planning total.",excluded:"It does not include tax unless you add it under other costs.",unknown:"Do not know a price yet? Leave the example and update it when you get a quote."},
+  "electricity":{meaning:"This estimates what the equipment costs to run each month.",excluded:"It does not include the equipment purchase price or electrical installation.",unknown:"Watts are usually printed on the equipment label. Your electricity price is on your power bill, listed per kWh. If unsure, leave the examples."},
+  "water":{meaning:"This estimates monthly water use and cost for the amount you entered.",excluded:"It does not include pumps, tanks, filters, or plumbing installation.",unknown:"Do not know gallons per day yet? Leave the example until you know your crops and watering plan."},
+  "budget":{meaning:"This adds the main building costs plus a cushion for surprises into one planning total.",excluded:"It does not include land, loan costs, taxes, or ongoing operating costs.",unknown:"Do not know a cost yet? Leave the example amount as a placeholder and replace it as quotes come in."}
+};
 function calculatorHtml(entry, calcSpec, dims){
   if(!calcSpec || !CALCULATORS[calcSpec.type]) return "";
   const def = CALCULATORS[calcSpec.type];
@@ -881,7 +1182,8 @@ function calculatorHtml(entry, calcSpec, dims){
       (calcSpec.values && calcSpec.values[f.key] != null ? calcSpec.values[f.key] : f.def));
   });
   const result = calculate(calcSpec.type, values);
-  return `<div class="calc" data-calc="${esc(calcSpec.type)}" data-calc-key="${esc(key)}">
+  const exampleValues = {}; def.fields.forEach(f=>{exampleValues[f.key]=(calcSpec.values && calcSpec.values[f.key]!=null)?calcSpec.values[f.key]:f.def;});
+  return `<div class="calc" data-calc="${esc(calcSpec.type)}" data-calc-key="${esc(key)}" data-example-values="${esc(JSON.stringify(exampleValues))}">
     <h4>${esc(def.title)}</h4>
     <p class="formula">Change any number. Results update right away, with no extra request.</p>
     <div class="calc-grid">
@@ -889,8 +1191,14 @@ function calculatorHtml(entry, calcSpec, dims){
         <input type="number" min="0" step="${esc(f.step||"1")}" inputmode="decimal"
           data-field="${esc(f.key)}" value="${esc(values[f.key])}"></div>`).join("")}
     </div>
+    <div class="calc-error" data-calc-error role="alert"></div>
     <div class="calc-results">${result.lines.map(l=>`<div><span>${esc(l.label)}</span><strong>${esc(l.value)}</strong></div>`).join("")}</div>
+    <p class="formula"><strong>Example numbers:</strong> the starting numbers are examples so you can see how it works. Change them to your own.</p>
+    <p class="formula">${esc((CALC_GUIDANCE[type]||{}).unknown||"")}</p>
+    <p class="formula"><strong>What this means:</strong> ${esc((CALC_GUIDANCE[type]||{}).meaning||"")}</p>
+    <p class="formula"><strong>Not included:</strong> ${esc((CALC_GUIDANCE[type]||{}).excluded||"")}</p>
     <p class="formula">${esc(def.formula)}</p>
+    <button class="btn small ghost" data-calc-reset>Reset example values</button>
     <button class="btn small secondary" data-read-calc>Read result aloud</button>
   </div>`;
 }
@@ -898,9 +1206,32 @@ function wireCalculators(root){
   root.querySelectorAll("[data-calc]").forEach(box=>{
     const type = box.dataset.calc, key = box.dataset.calcKey;
     let speakTimer = null;
-    function update(speak){
+    function update(speak, changedField){
       const values = {};
-      box.querySelectorAll("[data-field]").forEach(inp=>{values[inp.dataset.field]=num(inp.value);});
+      box.querySelectorAll("[data-field]").forEach(inp=>{values[inp.dataset.field]=Number(inp.value);});
+      if(type === "greenhouse-area" && values.widthFt > 0){
+        if(changedField === "roofPitchDeg" && Number.isFinite(values.roofPitchDeg)){
+          const rise = Math.tan(values.roofPitchDeg*Math.PI/180) * (values.widthFt/2);
+          values.ridgeHeightFt = Math.round((values.sidewallHeightFt + rise)*10)/10;
+          const ridgeInp = box.querySelector('[data-field="ridgeHeightFt"]');
+          if(ridgeInp) ridgeInp.value = values.ridgeHeightFt;
+        } else if((changedField === "ridgeHeightFt" || changedField === "sidewallHeightFt" || changedField === "widthFt") &&
+                  Number.isFinite(values.ridgeHeightFt) && Number.isFinite(values.sidewallHeightFt)){
+          const rise = values.ridgeHeightFt - values.sidewallHeightFt;
+          values.roofPitchDeg = Math.round(Math.atan(rise/(values.widthFt/2))*180/Math.PI*10)/10;
+          const pitchInp = box.querySelector('[data-field="roofPitchDeg"]');
+          if(pitchInp) pitchInp.value = values.roofPitchDeg;
+        }
+      }
+      const errors = validateCalculator(type, values);
+      const errBox = box.querySelector("[data-calc-error]");
+      if(errors.length){
+        if(errBox){errBox.textContent = errors.join(" ");errBox.style.display="block";}
+        box.querySelector(".calc-results").innerHTML = "<div><span>Fix the highlighted problem to see results.</span></div>";
+        box.dataset.spoken = errors.join(" ");
+        return;
+      }
+      if(errBox) errBox.style.display="none";
       state.calcValues[key] = values; saveState();
       const result = calculate(type, values);
       box.querySelector(".calc-results").innerHTML =
@@ -911,34 +1242,79 @@ function wireCalculators(root){
         speakTimer = setTimeout(()=>speakText(result.spoken), 900);
       }
     }
-    box.querySelectorAll("[data-field]").forEach(inp=>inp.addEventListener("input",()=>update(true)));
-    const readBtn = box.querySelector("[data-read-calc]");
+    box.querySelectorAll("[data-field]").forEach(inp=>inp.addEventListener("input",()=>update(true, inp.dataset.field)));
+    const resetBtn = box.querySelector("[data-calc-reset]");
+    if(resetBtn) resetBtn.addEventListener("click",()=>{
+      const startValues = JSON.parse(box.dataset.exampleValues || "{}");
+      box.querySelectorAll("[data-field]").forEach(inp=>{
+        if(startValues[inp.dataset.field] !== undefined) inp.value = startValues[inp.dataset.field];
+      });
+      delete state.calcValues[key]; saveState(); update(false);
+    });
+    const readBtn = box.querySelector("[data-calc-read]");
     if(readBtn) readBtn.addEventListener("click",()=>{update(false);speakText(box.dataset.spoken||"");});
     update(false);
   });
 }
 
+const GLOSSARY = {
+  "thermal screen":"A movable blanket-like screen inside the roof that holds heat in at night and shades plants in the day.",
+  "polycarbonate":"A tough, clear plastic panel used instead of glass. Twin-wall means two layers with air between them, triple-wall means three layers. The air layers help hold heat.",
+  "ridge":"The highest line of the roof, like the peak of a house roof.",
+  "sidewall":"The straight side wall of the greenhouse, from the ground to where the roof begins.",
+  "gable":"The triangular wall section under the peak of a pitched roof, at each end.",
+  "cfm":"Cubic feet per minute. It measures how much air a fan moves. Bigger greenhouse, more CFM needed.",
+  "eqip":"A USDA cost-share program that may help pay for approved farm conservation projects, including some high tunnels.",
+  "high tunnel":"A simple, unheated hoop-style growing structure covered in plastic, used to extend the growing season.",
+  "louver":"Slatted vents that open to let fresh air in and close to keep weather and pests out.",
+  "evaporative cooling":"Cooling air by passing it through wet pads, like a swamp cooler. Works best in dry air.",
+  "r-value":"A measure of insulation. Higher R-value means heat escapes more slowly.",
+  "u-value":"The opposite of R-value. Lower U-value means better insulation.",
+  "circulation fan":"A fan that keeps air moving inside so temperature is even and leaves dry faster.",
+  "exhaust fan":"A fan that pushes hot air out of the greenhouse.",
+  "controller":"A control box that reads sensors and switches fans, heaters, vents, or screens on and off automatically.",
+  "sensor":"A small device that measures temperature, humidity, or light and reports it to the controller.",
+  "irrigation":"Watering plants through pipes, drip lines, or sprinklers instead of by hand.",
+  "contingency":"Extra money set aside in a budget for surprises.",
+  "kwh":"Kilowatt-hour, the unit on your electric bill. One kWh is 1,000 watts running for one hour."
+};
+function glossaryHtml(entry){
+  const text = (entry.summary+" "+entry.sections.map(s=>s.h+" "+s.body).join(" ")).toLowerCase();
+  const found = Object.keys(GLOSSARY).filter(term=>text.includes(term)).slice(0,5);
+  if(!found.length) return "";
+  return `<div class="glossary"><h4>Words explained simply</h4>` +
+    found.map(t=>`<p><strong>${esc(t)}:</strong> ${esc(GLOSSARY[t])}</p>`).join("") + "</div>";
+}
 function entryAnswerHtml(entry, question, dims){
   const saved = state.saved.includes(entry.id);
   let html = `<span class="source-label">From your research library</span>
-    <h3>${esc(entry.title)}</h3><p>${esc(entry.summary)}</p>`;
+    <h3>${esc(entry.title)}</h3><p>${esc(entry.summary)}</p>` + glossaryHtml(entry);
   entry.sections.forEach(s=>{
     if(s.h) html += `<h4>${esc(s.h)}</h4>`;
     if(s.body) html += `<p>${esc(s.body)}</p>`;
     if(s.bullets && s.bullets.length) html += "<ul>"+s.bullets.map(b=>`<li>${esc(b)}</li>`).join("")+"</ul>";
   });
+  if(entry.photos && entry.photos.length){
+    html += `<h4>Reference photographs</h4><div class="photo-grid">` + entry.photos.map(ph=>`
+      <figure>
+        <img src="${esc(ph.file)}" alt="${esc(ph.caption)}" loading="lazy" onerror="this.outerHTML='<p class=note style=padding:14px>The photograph could not load, but the description below still explains it.</p>'">
+        <figcaption><strong>${esc(ph.caption)}</strong>
+        ${esc(ph.attribution)}${ph.sourceUrl?` <a href="${esc(safeUrl(ph.sourceUrl))}" target="_blank" rel="noopener noreferrer">Source and license</a>`:""}</figcaption>
+      </figure>`).join("") + "</div>";
+  }
   if(entry.diagram) html += `<div class="visual"><h4>${esc(entry.diagram.title)}</h4>${diagramSvg(entry.diagram.type)}<p class="note">${esc(entry.diagram.caption)}</p></div>`;
-  if(entry.chart) html += `<div class="visual"><h4>${esc(entry.chart.title)}</h4>${chartSvg(entry.chart)}<p class="note">${esc(entry.chart.unit||"")}. ${esc(entry.chart.note||"")}</p></div>`;
+  if(entry.chart) html += `<div class="visual"><h4>${esc(entry.chart.title)}</h4>${chartSvg(entry.chart)}<p class="note"><strong>What this graph means:</strong> taller bars or larger slices mean bigger numbers. ${esc(entry.chart.unit||"")}. ${esc(entry.chart.note||"")}</p></div>`;
   if(entry.table) html += `<h4>${esc(entry.table.title)}</h4><div class="table-wrap"><table>
     <thead><tr>${entry.table.columns.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead>
     <tbody>${entry.table.rows.map(r=>"<tr>"+r.map(c=>`<td>${esc(c)}</td>`).join("")+"</tr>").join("")}</tbody></table></div>`;
   html += calculatorHtml(entry, entry.calculator, dims);
   if(entry.products && entry.products.length){
+    html += `<div class="buying-box"><strong>Before you buy, ${esc(displayName())}:</strong> check the exact size and thickness, what is included, delivery or crating charges, warranty, and return rules. Product links open the seller's website in a new tab, so Greenhouse IQ stays open here. Prices below were checked on the date shown and can change, so confirm the current price on the seller's page.</div>`;
     html += `<h4>Where to look</h4><div class="cards">` + entry.products.map(p=>{
       const url = safeUrl(p.url);
       return `<div class="mini-card"><h5>${esc(p.name)}</h5>
         <p>${esc(p.retailer||"")}</p><p>${esc(p.note||"")}</p>
-        <p class="price">Check current price</p>
+        <p class="price">${esc(p.priceNote || "Check current price")}</p>
         ${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open ${esc(p.name)} &#8599;</a>`:""}</div>`;
     }).join("") + "</div><p class='formula'>Prices and stock change, so check the live listing. This library does not invent prices.</p>";
   }
@@ -953,10 +1329,10 @@ function entryAnswerHtml(entry, question, dims){
       <button class="btn small secondary" data-pause-speech>Pause / resume</button>
       <button class="btn small ghost" data-stop-speech>Stop</button>
       <button class="btn small secondary" data-save-entry="${esc(entry.id)}">${saved?"Saved &#10003;":"Save research"}</button>
-      <button class="btn small secondary" data-ask-ai="${esc(question||entry.title)}">Ask AI for a new answer</button>
+      <button class="btn small secondary" data-ask-ai="${esc(question||entry.title)}">Explore further with ChatGPT</button>
     </div>`;
   if(entry.followUps && entry.followUps.length){
-    html += `<h4>Keep researching</h4><div class="followups">` +
+    html += `<h4>Good next questions</h4><div class="followups">` +
       entry.followUps.map(q=>`<button class="chip" data-followup="${esc(q)}">${esc(q)}</button>`).join("") + "</div>";
   }
   return html;
@@ -993,18 +1369,37 @@ function renderMessage(msg){
   } else if(msg.kind==="entry"){
     const entry = LIBRARY.find(e=>e.id===msg.entryId);
     bubble.innerHTML = entry ? entryAnswerHtml(entry, msg.question, msg.dims) : "<p>That research topic could not be found.</p>";
-  } else if(msg.kind==="nomatch"){
-    bubble.innerHTML = `<span class="source-label">Not in your library yet</span>
-      <h3>I do not have that in your preloaded research, ${esc(displayName())}.</h3>
-      <p>I search the greenhouse research already loaded into Greenhouse IQ, and I do not want to pretend a library answer is a live AI answer. For a brand new answer, use Ask AI. It opens ChatGPT with your question already prepared for you to review and submit.</p>
-      <div class="notice"><strong>Your question:</strong> ${esc(msg.question)}</div>
+  } else if(msg.kind==="clarify"){
+    const sugg = (msg.suggestionIds||[]).map(id=>LIBRARY.find(e=>e.id===id)).filter(Boolean);
+    bubble.innerHTML = `<span class="source-label">Let me make sure I get the right topic</span>
+      <h3>Which of these is closest, ${esc(displayName())}?</h3>
+      <p>Your question could match more than one part of your research library, and I do not want to give you an unrelated answer. Tap the closest topic, or explore further with ChatGPT, with your question prepared for you.</p>
+      <div class="followups">${sugg.map(e=>`<button class="chip" data-topic-open="${esc(e.id)}">${esc(e.topic)}: ${esc(e.title)}</button>`).join("")}</div>
       <div class="answer-actions">
-        <button class="btn small" data-ask-ai="${esc(msg.question)}">Ask AI in ChatGPT</button>
-        <button class="btn small secondary" data-copy-question="${esc(msg.question)}">Copy prepared question</button>
+        <button class="btn small" data-ask-ai="${esc(msg.question)}">Explore further with ChatGPT</button>
+        <button class="btn small ghost" data-browse-research>Browse Previous Research</button>
+      </div>`;
+  } else if(msg.kind==="nomatch"){
+    bubble.innerHTML = `<span class="source-label">Let's explore this further</span>
+      <h3>Let's explore this further, ${esc(displayName())}.</h3>
+      ${transitionHtml(msg.question)}
+      <div class="answer-actions">
         <button class="btn small ghost" id="nomatchResearch">Browse Previous Research</button>
       </div>
+      ${(msg.suggestionIds&&msg.suggestionIds.length)?`<h4>Closest research topics</h4>
+      <div class="followups">${msg.suggestionIds.map(id=>{const e=LIBRARY.find(x=>x.id===id);return e?`<button class="chip" data-topic-open="${esc(e.id)}">${esc(e.topic)}: ${esc(e.title)}</button>`:"";}).join("")}</div>`:""}
       <h4>Or try one of these</h4>
       <div class="followups">${SUGGESTIONS.slice(0,4).map(q=>`<button class="chip" data-followup="${esc(q)}">${esc(q)}</button>`).join("")}</div>`;
+  } else if(msg.kind==="manual"){
+    const item = (state.manualResearch||[]).find(x=>x.id===msg.manualId);
+    bubble.innerHTML = item ? `<span class="source-label">Saved by you</span>
+      <h3>${esc(item.title)}</h3>
+      <p class="note">Saved ${esc(new Date(item.createdAt).toLocaleString())}. This research was pasted in by you and is stored only on this device.</p>
+      <div class="manual-body">${esc(item.body)}</div>
+      <div class="answer-actions">
+        <button class="btn small ghost" data-read-manual="${esc(item.id)}">Read aloud</button>
+        <button class="btn small danger" data-delete-manual="${esc(item.id)}">Delete saved research</button>
+      </div>` : "<p>That saved research could not be found.</p>";
   } else {
     bubble.innerHTML = msg.html || ("<p>"+esc(msg.text||"")+"</p>");
   }
@@ -1039,6 +1434,24 @@ function wireBubble(root){
   }));
   const nr = root.querySelector("#nomatchResearch");
   if(nr) nr.addEventListener("click",()=>openOverlay("researchOverlay"));
+  root.querySelectorAll("[data-browse-research]").forEach(b=>b.addEventListener("click",()=>openOverlay("researchOverlay")));
+  if(root.querySelector("[data-prepared-prompt]")) wireTransition(root, null);
+  root.querySelectorAll("[data-read-manual]").forEach(b=>b.addEventListener("click",()=>{
+    const item=(state.manualResearch||[]).find(x=>x.id===b.dataset.readManual);
+    if(item) speakText(item.title + ". " + item.body);
+  }));
+  root.querySelectorAll("[data-delete-manual]").forEach(b=>b.addEventListener("click",()=>{
+    state.manualResearch=(state.manualResearch||[]).filter(x=>x.id!==b.dataset.deleteManual);
+    saveState(); renderTopics($("researchSearch") ? $("researchSearch").value : "");
+    b.textContent="Deleted"; b.disabled=true;
+  }));
+  root.querySelectorAll("[data-topic-open]").forEach(b=>b.addEventListener("click",()=>{
+    const entry = LIBRARY.find(e=>e.id===b.dataset.topicOpen);
+    if(!entry) return;
+    state.lastTopicId = entry.id; saveState();
+    addMessage({role:"assistant",kind:"entry",entryId:entry.id,question:entry.title,dims:null});
+    if(state.autoRead) speakText(spokenForEntry(entry));
+  }));
 }
 
 const SUGGESTIONS = [
@@ -1055,29 +1468,122 @@ function askQuestion(raw){
   if(!question) return;
   $("question").value = ""; autoGrow();
   addMessage({role:"user",text:question});
-  const results = searchLibrary(question, state.lastTopicId);
-  const top = results[0];
+  const result = classifyQuestion(question, state.lastTopicId);
   const dims = extractDimensions(question);
   setTimeout(()=>{
-    if(top && top.score >= 7){
-      state.lastTopicId = top.entry.id; saveState();
-      addMessage({role:"assistant",kind:"entry",entryId:top.entry.id,question:question,dims:dims});
-      if(state.autoRead) speakText(spokenForEntry(top.entry));
+    if(result.kind === "answer"){
+      state.lastTopicId = result.entry.id; saveState();
+      addMessage({role:"assistant",kind:"entry",entryId:result.entry.id,question:question,dims:dims});
+      if(state.autoRead) speakText(spokenForEntry(result.entry));
+    } else if(result.kind === "clarify"){
+      addMessage({role:"assistant",kind:"clarify",question:question,
+        suggestionIds:result.suggestions.map(e=>e.id)});
     } else {
-      addMessage({role:"assistant",kind:"nomatch",question:question});
+      addMessage({role:"assistant",kind:"nomatch",question:question,
+        suggestionIds:(result.suggestions||[]).map(e=>e.id)});
     }
   }, 260);
 }
+function confirmedDetails(){
+  const details = [];
+  const calc = state.calcValues && state.calcValues["size-materials:greenhouse-area"] ||
+               state.calcValues && state.calcValues["construction:greenhouse-area"];
+  if(calc && calc.widthFt && calc.lengthFt){
+    details.push("Greenhouse size I have been planning with: " + calc.widthFt + " by " + calc.lengthFt + " feet" +
+      (calc.sidewallHeightFt ? ", sidewall height " + calc.sidewallHeightFt + " feet" : "") +
+      (calc.ridgeHeightFt ? ", ridge height " + calc.ridgeHeightFt + " feet" : "") +
+      ". These are planning numbers I entered, please confirm them with me before treating them as final.");
+  }
+  const topic = LIBRARY.find(e=>e.id===state.lastTopicId);
+  if(topic) details.push("I was just researching: " + topic.title + ".");
+  return details;
+}
 function preparedQuestion(question){
-  return "I am " + displayName() + ", and I am researching how to design, build, and operate a greenhouse. " +
-    "Please answer in plain language for someone new to AI. Include a clear explanation, a comparison table if it helps, " +
-    "step-by-step calculator math if costs or sizes are involved, and verified clickable links. If you mention products or prices, " +
-    "check current listings and say when pricing is unavailable. Do not assume my final greenhouse dimensions, location, budget, or crops. " +
+  const details = confirmedDetails();
+  return "I am " + displayName() + ", and I am researching how to design, build, and operate a greenhouse. I am new to AI, so please use clear, beginner-friendly explanations and define technical terms.\n\n" +
+    (details.length ? "Confirmed details from my research so far:\n- " + details.join("\n- ") + "\n\n" : "") +
+    "Please include, where they help: reference images, graphs, comparison tables, interactive calculators or step-by-step calculator math, specific product links, and current research sources with clickable links. " +
+    "If you mention products or prices, check current listings, give the date you checked, and say plainly when pricing or availability cannot be verified. Do not invent prices. " +
+    "Do not assume my final greenhouse dimensions, location, budget, or crops beyond the confirmed details above. Ask me if something important is missing.\n\n" +
     "My question: " + question;
 }
+function transitionExplanation(){
+  return "Let's explore this further, " + displayName() + ". Your question goes beyond the research I currently have available. " +
+    "To give you a more thorough answer, I recommend using ChatGPT for additional research. " +
+    "I've already prepared your question, so you won't need to figure out what to type. " +
+    "Nothing happens until you tap Continue to ChatGPT, and your question will not be sent automatically. You review it first and press send yourself.";
+}
+function transitionHtml(question){
+  return `<p>${esc(transitionExplanation())}</p>
+    <div class="notice"><strong>What is ChatGPT?</strong> ChatGPT is a separate AI assistant made by OpenAI. Greenhouse IQ searches your saved research. ChatGPT can research brand new questions. Here is exactly what happens:
+      <ol style="margin:9px 0 0 20px;padding:0;line-height:1.6">
+        <li>Your question is already prepared below. You can edit it.</li>
+        <li>Tap Continue to ChatGPT. It opens in a separate tab. Greenhouse IQ stays open in this tab.</li>
+        <li>ChatGPT may ask you to sign in. That is normal, and it may have usage limits.</li>
+        <li>Check the question in the ChatGPT box. If it is empty, come back here, tap Copy My Question, then paste it there.</li>
+        <li>Press send in ChatGPT yourself. Nothing is sent automatically.</li>
+        <li>To return, switch back to this tab. Greenhouse IQ will be right where you left it.</li>
+        <li>To save a useful answer, copy it from ChatGPT and paste it in the save box below.</li>
+      </ol>
+    </div>
+    <div class="transition-box">
+      <div class="notice"><strong>Your original question:</strong> ${esc(question)}</div>
+      <label for="">Your prepared research question. You can edit it before continuing.</label>
+      <textarea data-prepared-prompt rows="9">${esc(preparedQuestion(question))}</textarea>
+      <p class="note">Continue opens ChatGPT in a separate browser tab, so Greenhouse IQ stays right here. ChatGPT may ask you to sign in and may have usage limits. If the question box there is empty, tap Copy My Question here, then paste it into ChatGPT. ChatGPT answers do not come back to Greenhouse IQ automatically. If you want to keep an answer, copy it from ChatGPT and paste it below to save it here.</p>
+      <div class="answer-actions">
+        <button class="btn small" data-continue-chatgpt>Continue to ChatGPT</button>
+        <button class="btn small secondary" data-copy-prepared>Copy My Question</button>
+        <button class="btn small ghost" data-stay-here>Stay Here</button>
+        <button class="btn small ghost" data-read-transition>Read this aloud</button>
+      </div>
+      <div data-transition-status class="note" role="status"></div>
+      <label>Save research you found, optional</label>
+      <textarea data-manual-paste rows="5" placeholder="Paste research from ChatGPT here if you want to keep it in Greenhouse IQ..."></textarea>
+      <div class="answer-actions">
+        <button class="btn small secondary" data-save-manual="${esc(question)}">Save this research here</button>
+      </div>
+    </div>`;
+}
+function wireTransition(root, onStay){
+  const promptBox = root.querySelector("[data-prepared-prompt]");
+  const status = root.querySelector("[data-transition-status]");
+  const cont = root.querySelector("[data-continue-chatgpt]");
+  if(cont) cont.addEventListener("click",()=>{
+    const text = promptBox ? promptBox.value.trim() : "";
+    if(!text){ if(status) status.textContent = "The prepared question is empty. Type your question first, or tap Stay Here."; return; }
+    window.open("https://chatgpt.com/?q=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+    if(status) status.textContent = "ChatGPT opened in a separate tab with your question prepared. It has not been sent. Review it there and press send yourself. If the box is empty, come back here, tap Copy My Question, then paste it into ChatGPT. Greenhouse IQ is still open in this tab.";
+  });
+  const copy = root.querySelector("[data-copy-prepared]");
+  if(copy) copy.addEventListener("click",async()=>{
+    const text = promptBox ? promptBox.value : "";
+    try{ await navigator.clipboard.writeText(text); copy.textContent = "Copied"; if(status) status.textContent = "Copied. Paste it into ChatGPT when you are ready."; }
+    catch(e){ if(promptBox){promptBox.focus(); promptBox.select();} if(status) status.textContent = "Copy did not work automatically. The question is selected, press copy on your keyboard."; }
+  });
+  const stay = root.querySelector("[data-stay-here]");
+  if(stay) stay.addEventListener("click",()=>{ if(onStay) onStay(); else if(status) status.textContent = "No problem. We will stay in Greenhouse IQ. Browse Previous Research or ask another question below."; });
+  const read = root.querySelector("[data-read-transition]");
+  if(read) read.addEventListener("click",()=>speakText(transitionExplanation() +
+    " Continue to ChatGPT opens a separate tab and does not send anything automatically. Copy My Question copies the prepared question. Stay Here keeps you in Greenhouse IQ."));
+  const save = root.querySelector("[data-save-manual]");
+  if(save) save.addEventListener("click",()=>{
+    const paste = root.querySelector("[data-manual-paste]");
+    const body = paste ? paste.value.trim() : "";
+    if(!body){ if(status) status.textContent = "Paste the research into the box first, then tap Save."; return; }
+    if(!Array.isArray(state.manualResearch)) state.manualResearch = [];
+    state.manualResearch.unshift({id:"manual-"+Date.now(), title:save.dataset.saveManual || "Saved research",
+      question:save.dataset.saveManual || "", body:body, createdAt:new Date().toISOString()});
+    saveState(); renderTopics($("researchSearch") ? $("researchSearch").value : "");
+    if(paste) paste.value = "";
+    if(status) status.textContent = "Saved in Greenhouse IQ. You will find it under Previous Research, in your saved research.";
+  });
+}
 function openAskAI(question){
-  const url = "https://chatgpt.com/?q=" + encodeURIComponent(preparedQuestion(question));
-  window.open(url, "_blank", "noopener,noreferrer");
+  const box = $("chatgptTransition");
+  box.innerHTML = transitionHtml(question);
+  wireTransition(box, ()=>closeOverlay("chatgptOverlay"));
+  openOverlay("chatgptOverlay");
 }
 
 /* Speech synthesis */
@@ -1143,7 +1649,7 @@ function setupMic(){
   recognition.onerror = e=>{
     stopListeningUI();
     if(e.error==="not-allowed" || e.error==="service-not-allowed"){
-      $("composerHint").textContent = "Microphone permission was blocked. Allow microphone access in your browser settings, or type your question.";
+      $("composerHint").textContent = "The microphone could not be used, and that is okay. You can type your question in the box instead, or tap the small microphone key on your phone keyboard to dictate. If you want voice here, allow microphone access for this site in your browser settings.";
     } else if(e.error==="no-speech"){
       $("composerHint").textContent = "I did not hear anything. Tap the microphone and try again, or type your question.";
     } else {
@@ -1219,6 +1725,18 @@ function renderTopics(filter){
       <h3>${esc(t.title)}</h3><p>${esc(entry.short)}</p>
     </button>`).join("")
     : '<p class="sub">No research matches that search. Try a word like panels, funding, climate, or thermal.</p>';
+  const manual = (state.manualResearch||[]).filter(m=>!q || (m.title+" "+m.body).toLowerCase().includes(q));
+  if(manual.length){
+    $("topicGrid").innerHTML += manual.map(m=>`
+    <button class="topic-card" data-manual-topic="${esc(m.id)}">
+      <div class="num">Saved by you</div>
+      <h3>${esc(m.title)}</h3><p>${esc(m.body.slice(0,140))}${m.body.length>140?"...":""}</p>
+    </button>`).join("");
+    $("topicGrid").querySelectorAll("[data-manual-topic]").forEach(b=>b.addEventListener("click",()=>{
+      closeOverlay("researchOverlay");
+      addMessage({role:"assistant",kind:"manual",manualId:b.dataset.manualTopic});
+    }));
+  }
   $("topicGrid").querySelectorAll("[data-topic]").forEach(b=>b.addEventListener("click",()=>{
     const entry = LIBRARY.find(e=>e.id===b.dataset.topic);
     closeOverlay("researchOverlay");
@@ -1254,6 +1772,7 @@ function renderHistory(){
 }
 function newConversation(){
   stopSpeech();
+  state.lastTopicId = "";
   const c = {id:uid(),title:"New conversation",created:new Date().toISOString(),messages:[]};
   state.conversations.unshift(c); state.currentId = c.id; saveState();
   renderConversation();
@@ -1304,6 +1823,12 @@ $("exportMdBtn").addEventListener("click",()=>{
     });
     md += "\n";
   }
+  if(state.manualResearch && state.manualResearch.length){
+    md += "## Research saved by " + displayName() + "\n\n";
+    state.manualResearch.forEach(m=>{
+      md += "### " + m.title + "\n\nSaved " + new Date(m.createdAt).toLocaleString() + "\n\n" + m.body + "\n\n";
+    });
+  }
   state.conversations.forEach(c=>{
     md += "## Conversation: " + c.title + "\n\n";
     c.messages.forEach(m=>{
@@ -1318,8 +1843,12 @@ $("exportMdBtn").addEventListener("click",()=>{
             if(s.bullets) md += s.bullets.map(b=>"- "+b).join("\n") + "\n\n";
           });
           if(e.links) e.links.forEach(l=>{md += "- " + l.label + ": " + l.url + "\n";});
+          if(e.products) e.products.forEach(pr=>{md += "- Product: " + pr.name + " (" + pr.retailer + "): " + pr.url + (pr.priceNote ? " | " + pr.priceNote : "") + "\n";});
+          if(e.photos) e.photos.forEach(ph=>{md += "- Photo: " + ph.caption + " | " + ph.attribution + (ph.sourceUrl ? " | " + ph.sourceUrl : "") + "\n";});
           md += "\n";
         }
+      } else if(m.kind==="clarify"){
+        md += "**Greenhouse IQ:** Asked which research topic was closest for: " + m.question + "\n\n";
       } else if(m.kind==="nomatch"){
         md += "**Greenhouse IQ:** Not in the preloaded library yet. Question prepared for Ask AI: " + m.question + "\n\n";
       }
@@ -1332,7 +1861,7 @@ $("exportJsonBtn").addEventListener("click",()=>{
 });
 $("clearHistoryBtn").addEventListener("click",()=>{
   if(!confirm("Clear all conversation history and saved research on this device? Export first if you need it.")) return;
-  state.conversations = []; state.currentId = ""; state.saved = []; state.calcValues = {};
+  state.conversations = []; state.currentId = ""; state.saved = []; state.calcValues = {}; state.lastTopicId = "";
   saveState(); renderConversation(); welcomeMessage(); closeOverlay("settingsOverlay");
 });
 
@@ -1351,13 +1880,14 @@ function welcomeMessage(){
   addMessage({role:"assistant",kind:"text",html:
     "<span class='source-label'>Greenhouse IQ</span><h3>Welcome" + (state.name?", "+esc(state.name):"") + "!</h3>" +
     "<p>I'm here to help you bring your greenhouse vision to life, one question at a time. Ask me about funding, construction, panels, climate control, thermal screens, automation, or where to shop. I will answer from your research library with diagrams, comparisons, and calculators you can adjust.</p>" +
-    "<p>For a brand new question outside the library, I will prepare it for ChatGPT with the Ask AI button.</p>"}, false);
+    "<p>For a brand new question outside the library, I will walk you through it step by step and prepare your question for ChatGPT. Nothing is sent without you.</p>"}, false);
 }
 function finishOnboarding(name){
   state.name = String(name||"").trim() || "Gregory";
   saveState(); updateGreeting();
   closeOverlay("onboardOverlay");
   renderConversation(); welcomeMessage();
+  if(!state.guideSeen){ $("guideIntro").textContent = "Welcome, " + displayName() + ". You do not need to know anything about AI to use this. Here is everything, one step at a time. You can close this and reopen it any time with the Show me how button."; openOverlay("guideOverlay"); }
 }
 document.querySelectorAll("[data-name]").forEach(b=>b.addEventListener("click",()=>finishOnboarding(b.dataset.name)));
 $("otherNameBtn").addEventListener("click",()=>{
@@ -1372,6 +1902,28 @@ $("suggestions").innerHTML = SUGGESTIONS.map(q=>`<button class="chip" data-sugge
 document.querySelectorAll("[data-suggest]").forEach(b=>b.addEventListener("click",()=>askQuestion(b.dataset.suggest)));
 applyTheme();
 updateGreeting();
+const DISCOVER = [
+  {group:"Greenhouse design",questions:["What size greenhouse should I plan for?","How much material would I need for a 40-by-60-foot greenhouse?","What are the key components of greenhouse climate control?"]},
+  {group:"Building materials",questions:["Compare glass and 16mm polycarbonate panels","What panel thickness is best for insulation?","Find greenhouse panels I can purchase online"]},
+  {group:"Climate control",questions:["How do I keep a greenhouse cool in summer?","How do I heat a greenhouse in winter?","What is a thermal screen and where does it go?"]},
+  {group:"Construction costs",questions:["How much would a thermal screen cost for a 30-by-40-foot greenhouse?","What does it cost to build a greenhouse?","How much does electricity cost to run greenhouse equipment?"]},
+  {group:"Equipment",questions:["What fans and vents does a greenhouse need?","How does greenhouse automation work?","Where can I buy greenhouse equipment?"]},
+  {group:"Funding",questions:["Can I get government funding for a greenhouse in Texas?","What is the EQIP high tunnel program?"]},
+  {group:"Growing plants",questions:["How much water does a greenhouse need?","How do I control humidity for plants?"]},
+  {group:"Maintenance",questions:["How do I maintain greenhouse panels and screens?","What should I check each season in a greenhouse?"]}
+];
+function renderDiscover(){
+  $("discoverGroups").innerHTML = DISCOVER.map(g=>`
+    <div class="question-group"><h3>${esc(g.group)}</h3>
+    ${g.questions.map(q=>`<button class="chip" data-discover-q="${esc(q)}">${esc(q)}</button>`).join("")}
+    </div>`).join("");
+  $("discoverGroups").querySelectorAll("[data-discover-q]").forEach(b=>b.addEventListener("click",()=>{
+    closeOverlay("discoverOverlay"); askQuestion(b.dataset.discoverQ);
+  }));
+}
+$("showHowBtn").addEventListener("click",()=>openOverlay("guideOverlay"));
+$("notSureBtn").addEventListener("click",()=>{renderDiscover();openOverlay("discoverOverlay");});
+$("guideDoneBtn").addEventListener("click",()=>{state.guideSeen=true;saveState();closeOverlay("guideOverlay");});
 renderTopics("");
 setupMic();
 renderConversation();

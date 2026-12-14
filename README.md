@@ -1,10 +1,17 @@
 # Greenhouse IQ | Powered by Octave
 
-A zero-cost personal greenhouse research companion.
+A zero-cost personal greenhouse research companion, designed for a beginner.
 
-One self-contained HTML file. No APIs, no backend, no database,
-no custom domain, no paid services.
+Static HTML, CSS, and JavaScript with a preloaded research library,
+reference photographs with attribution (see PHOTO-ATTRIBUTION.md),
+diagrams, graphs, guided calculators, and browser microphone and
+read aloud where supported.
 
-Open `index.html`, or visit the GitHub Pages site for this repository.
-Answers come from the preloaded research library in the page.
-Questions outside the library can be prepared for ChatGPT with the Ask AI button.
+No APIs, no API keys, no backend, no database, no custom domain,
+no paid services, no recurring infrastructure costs.
+
+Live site: https://ljwilliams813-blip.github.io/greenhouse-iq/
+
+Answers come from the preloaded research library. Questions beyond
+the library get a guided transition that prepares the question for
+ChatGPT. Nothing is redirected or submitted automatically.
