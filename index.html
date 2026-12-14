@@ -14,21 +14,21 @@
   --bg:#f6f3ea; --bg2:#efe9da; --card:#fffdf7; --card2:#f1f5ec;
   --ink:#232a24; --muted:#5f6d60; --line:#d9dfd2;
   --forest:#1e3d24; --forest2:#2e6b34; --sage:#8fae8b; --sage-soft:#e3edda;
-  --gold:#c8a24a; --danger:#9b2c2c; --shadow:0 10px 30px rgba(30,61,36,.12);
+  --gold:#8a6d1f; --danger:#9b2c2c; --accent-text:#2e6b34; --on-accent:#ffffff; --boundary:#5d8260; --shadow:0 10px 30px rgba(30,61,36,.12);
   --radius:18px;
 }
 html[data-theme="dark"]{
   --bg:#121712; --bg2:#171f18; --card:#1c251d; --card2:#232f24;
   --ink:#eef3ea; --muted:#a9b8a8; --line:#334034;
   --forest:#0f2415; --forest2:#7fb069; --sage:#8fae8b; --sage-soft:#2a3a2b;
-  --gold:#d9b45f; --danger:#e08a8a; --shadow:0 10px 30px rgba(0,0,0,.35);
+  --gold:#d9b45f; --danger:#f0a8a8; --accent-text:#b5dd9a; --on-accent:#0f2415; --boundary:#8fae8b; --shadow:0 10px 30px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);min-height:100vh}
 button{font:inherit;cursor:pointer}
 input,select,textarea{font:inherit;color:var(--ink)}
-a{color:var(--forest2)}
+a{color:var(--accent-text);text-decoration:underline;text-underline-offset:2px}
 .topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--forest) 94%,transparent);color:#f2f6ee;backdrop-filter:blur(8px)}
 .topbar-inner{max-width:920px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
 .brand{flex:1;min-width:0}
@@ -41,12 +41,11 @@ main{max-width:920px;margin:0 auto;padding:18px 14px 150px}
 .hero-art{display:block;width:100%;height:auto}
 .hero-body{padding:20px 22px 22px}
 .hero h2{font-family:Georgia,"Times New Roman",serif;font-size:32px;line-height:1.12;margin:4px 0 8px;color:var(--ink)}
-.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--forest2);font-weight:700}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-text);font-weight:700}
 .hero p{color:var(--muted);line-height:1.55;margin:0 0 14px}
 .quick-row{display:flex;gap:9px;flex-wrap:wrap}
-.btn{background:var(--forest2);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:700;font-size:15px}
-html[data-theme="dark"] .btn{color:#0f2415}
-.btn.secondary{background:var(--card);color:var(--forest2);border:1px solid var(--forest2)}
+.btn{background:var(--forest2);color:var(--on-accent);border:0;border-radius:999px;padding:11px 18px;font-weight:700;font-size:15px}
+.btn.secondary{background:var(--card);color:var(--accent-text);border:2px solid var(--boundary)}
 .btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
 .btn.danger{background:transparent;color:var(--danger);border:1px solid var(--danger)}
 .btn.small{padding:8px 13px;font-size:13px}
@@ -57,15 +56,14 @@ html[data-theme="dark"] .btn{color:#0f2415}
 .msg{margin:14px 0;display:flex}
 .msg.user{justify-content:flex-end}
 .bubble{max-width:88%;border-radius:20px;padding:15px 17px;line-height:1.55;box-shadow:0 4px 16px rgba(30,61,36,.08)}
-.msg.user .bubble{background:var(--forest2);color:#fff;border-bottom-right-radius:6px}
-html[data-theme="dark"] .msg.user .bubble{color:#0f2415}
+.msg.user .bubble{background:var(--forest2);color:var(--on-accent);border-bottom-right-radius:6px}
 .msg.assistant .bubble{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px;width:100%}
 .bubble h3{font-family:Georgia,serif;font-size:20px;margin:2px 0 8px;line-height:1.25}
-.bubble h4{margin:16px 0 6px;font-size:15px;color:var(--forest2)}
+.bubble h4{margin:16px 0 6px;font-size:15px;color:var(--accent-text)}
 .bubble p{margin:7px 0}
 .bubble ul{margin:7px 0 7px 20px;padding:0}
 .bubble li{margin:4px 0}
-.source-label{display:inline-block;background:var(--sage-soft);color:var(--forest2);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-bottom:9px}
+.source-label{display:inline-block;background:var(--sage-soft);color:var(--accent-text);border:1px solid var(--boundary);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-bottom:9px}
 .answer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}
 .followups{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .table-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:13px}
@@ -91,7 +89,7 @@ tr:last-child td{border-bottom:0}
 .mini-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
 .mini-card h5{margin:0 0 5px;font-size:15px}
 .mini-card p{color:var(--muted);font-size:13.5px;margin:5px 0}
-.price{font-weight:800;color:var(--forest2)}
+.price{font-weight:800;color:var(--accent-text)}
 .link-list{margin:10px 0;padding:0;list-style:none}
 .link-list li{margin:8px 0}
 .link-list a{font-weight:700;text-decoration:none}
@@ -101,9 +99,8 @@ tr:last-child td{border-bottom:0}
 .composer-inner{max-width:920px;margin:0 auto;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
 .composer-box{display:flex;gap:9px;align-items:flex-end;background:var(--card);border:1.5px solid var(--sage);border-radius:22px;padding:8px;box-shadow:var(--shadow)}
 .composer textarea{flex:1;border:0;outline:0;resize:none;background:transparent;padding:9px 6px;font-size:16.5px;max-height:130px;min-height:42px}
-.round-btn{flex:0 0 auto;width:46px;height:46px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--forest2);font-size:19px}
-.round-btn.send{background:var(--forest2);color:#fff;border-color:var(--forest2)}
-html[data-theme="dark"] .round-btn.send{color:#0f2415}
+.round-btn{flex:0 0 auto;width:46px;height:46px;border-radius:999px;border:2px solid var(--boundary);background:var(--card2);color:var(--accent-text);font-size:19px}
+.round-btn.send{background:var(--forest2);color:var(--on-accent);border-color:var(--forest2)}
 .round-btn.listening{background:#b3261e;color:#fff;border-color:#b3261e;animation:pulse 1.2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(179,38,30,.45)}100%{box-shadow:0 0 0 13px rgba(179,38,30,0)}}
 .composer-hint{text-align:center;color:var(--muted);font-size:12.5px;margin-top:7px}
@@ -140,7 +137,7 @@ html[data-theme="dark"] .round-btn.send{color:#0f2415}
 .topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:13px}
 .topic-card{text-align:left;border:1px solid var(--line);background:var(--card2);border-radius:16px;padding:16px;color:var(--ink)}
 .topic-card:hover{border-color:var(--sage)}
-.topic-card .num{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--forest2);font-weight:800}
+.topic-card .num{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent-text);font-weight:800}
 .topic-card h3{font-family:Georgia,serif;margin:6px 0 6px;font-size:19px}
 .topic-card p{color:var(--muted);line-height:1.45;margin:0;font-size:14px}
 .field{margin:16px 0}
@@ -148,7 +145,7 @@ html[data-theme="dark"] .round-btn.send{color:#0f2415}
 .field select,.field input[type="text"]{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px}
-.seg button.active{background:var(--forest2);color:#fff;border-color:var(--forest2);font-weight:700}
+.seg button.active{background:var(--forest2);color:var(--on-accent);border-color:var(--forest2);font-weight:700}
 html[data-theme="dark"] .seg button.active{color:#0f2415}
 .history-item{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;background:var(--card2)}
 .history-item button.title{flex:1;text-align:left;border:0;background:transparent;color:var(--ink);font-weight:700;padding:0}
@@ -170,7 +167,7 @@ html[data-theme="dark"] .calc-error{background:#3a2320;color:#f0c4bd;border-colo
 .manual-body{white-space:pre-wrap;word-break:break-word;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;line-height:1.55}
 .guide-list{display:grid;gap:12px;margin:16px 0}
 .guide-item{display:flex;gap:13px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:15px}
-.guide-item .step-num{flex:0 0 auto;width:36px;height:36px;border-radius:999px;background:var(--forest2);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.guide-item .step-num{flex:0 0 auto;width:36px;height:36px;border-radius:999px;background:var(--forest2);color:var(--on-accent);font-weight:800;display:flex;align-items:center;justify-content:center}
 .guide-item h3{margin:2px 0 5px;font-size:17px}
 .guide-item p{margin:0;color:var(--muted);line-height:1.55}
 .question-group{margin:18px 0}
@@ -187,7 +184,7 @@ html[data-theme="dark"] .calc-error{background:#3a2320;color:#f0c4bd;border-colo
 body.onboarding-active header,body.onboarding-active main,body.onboarding-active .composer{display:none !important}
 .onboard-card{width:min(560px,100%);background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:34px 30px;text-align:center}
 .onboard-brand{font-family:Georgia,serif;font-size:30px;margin:0;color:var(--ink)}
-.onboard-sub-brand{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--forest2);font-weight:700;margin:6px 0 22px}
+.onboard-sub-brand{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-text);font-weight:700;margin:6px 0 22px}
 .onboard-card h2{font-family:Georgia,serif;font-size:28px;margin:8px 0 10px;line-height:1.2}
 .onboard-card .sub{color:var(--muted);line-height:1.6;font-size:16.5px}
 .step-dots{display:flex;gap:8px;justify-content:center;margin:20px 0 4px}
@@ -202,8 +199,29 @@ body.onboarding-active header,body.onboarding-active main,body.onboarding-active
 .onboard-back{background:none;border:0;color:var(--muted);font-size:15px;margin-top:14px;text-decoration:underline;min-height:44px}
 .onboard-points{text-align:left;display:grid;gap:13px;margin:20px 0}
 .onboard-points div{display:flex;gap:12px;align-items:flex-start;line-height:1.55;font-size:16px}
-.onboard-points .step-num{flex:0 0 auto;width:34px;height:34px;border-radius:999px;background:var(--forest2);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.onboard-points .step-num{flex:0 0 auto;width:34px;height:34px;border-radius:999px;background:var(--forest2);color:var(--on-accent);font-weight:800;display:flex;align-items:center;justify-content:center}
 @media(max-width:430px){.onboard-card{padding:26px 20px;border-radius:22px}.onboard-brand{font-size:26px}.onboard-card h2{font-size:24px}}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.55;cursor:not-allowed;text-decoration:line-through}
+.chip{border:2px solid var(--boundary)}
+.btn.ghost{border:2px solid var(--boundary);color:var(--ink)}
+.btn.danger{border:2px solid var(--danger);color:var(--danger)}
+.calc input,.field select,.field input[type="text"],.search-box,.transition-box textarea{border:2px solid var(--boundary)}
+.topic-card,.mini-card,.guide-item,.onboard-options button{border-color:var(--boundary)}
+.seg button{border:2px solid var(--boundary);color:var(--ink)}
+.seg button.active{text-decoration:underline;text-underline-offset:3px}
+.onboard-options button.selected{text-decoration:underline;text-underline-offset:3px}
+.audio-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom));z-index:60;width:min(920px,calc(100% - 20px));background:var(--forest);color:#f2f6ee;border:2px solid var(--boundary);border-radius:18px;box-shadow:var(--shadow);padding:12px 14px;display:none}
+.audio-bar.open{display:block}
+.audio-bar .audio-status{font-weight:800;font-size:15px;margin-bottom:9px;display:flex;align-items:center;gap:9px}
+.audio-bar .audio-dot{width:12px;height:12px;border-radius:999px;background:#e8c96a;flex:0 0 auto}
+.audio-bar.playing .audio-dot{animation:pulse 1.2s infinite}
+.audio-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.audio-controls button{min-height:48px;border-radius:999px;border:2px solid #cfe0c6;background:#f2f6ee;color:#1e3d24;font-weight:800;padding:10px 16px;font-size:15px}
+.audio-controls button:hover{background:#ffffff}
+.audio-controls label{font-weight:700;font-size:14px}
+.audio-controls select{min-height:48px;border-radius:999px;border:2px solid #cfe0c6;background:#f2f6ee;color:#1e3d24;font-weight:700;padding:9px 12px;font-size:15px}
+@media(max-width:430px){.audio-bar{bottom:calc(98px + env(safe-area-inset-bottom))}.audio-controls button{flex:1 1 auto;padding:10px 10px}}
 .notice{background:var(--sage-soft);border:1px solid var(--line);border-radius:14px;padding:13px 15px;line-height:1.5;font-size:14px;margin:14px 0}
 .hidden{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -268,6 +286,24 @@ body.onboarding-active header,body.onboarding-active main,body.onboarding-active
 
   <div id="chat" aria-live="polite"></div>
 </main>
+
+<div class="audio-bar" id="audioBar" role="region" aria-label="Read aloud controls">
+  <div class="audio-status"><span class="audio-dot" aria-hidden="true"></span><span id="audioStatus">Ready</span></div>
+  <div class="audio-controls">
+    <button id="audioPauseBtn" type="button">Pause</button>
+    <button id="audioResumeBtn" type="button" class="hidden">Resume</button>
+    <button id="audioStopBtn" type="button">Stop</button>
+    <button id="audioRestartBtn" type="button">Restart</button>
+    <label for="audioSpeed">Speed</label>
+    <select id="audioSpeed" aria-label="Speaking speed">
+      <option value="0.75">Slower</option>
+      <option value="1">Normal</option>
+      <option value="1.25">Faster</option>
+      <option value="1.5">Fastest</option>
+    </select>
+    <button id="audioCloseBtn" type="button">Close controls</button>
+  </div>
+</div>
 
 <div class="composer">
   <div class="composer-inner">
@@ -430,7 +466,7 @@ body.onboarding-active header,body.onboarding-active main,body.onboarding-active
 
     <div class="field">
       <label for="voiceRate">Speaking speed: <span id="voiceRateLabel">1.0x</span></label>
-      <input type="range" id="voiceRate" min="0.7" max="1.4" step="0.1" value="1" style="width:100%">
+      <input type="range" id="voiceRate" min="0.7" max="1.5" step="0.1" value="1" style="width:100%">
     </div>
 
     <div class="field">
@@ -1290,7 +1326,7 @@ function wireCalculators(root){
       box.dataset.spoken = result.spoken;
       if(speak && state.autoRead){
         clearTimeout(speakTimer);
-        speakTimer = setTimeout(()=>speakText(result.spoken), 900);
+        speakTimer = setTimeout(()=>speakText(result.spoken, "calculator result"), 900);
       }
     }
     box.querySelectorAll("[data-field]").forEach(inp=>inp.addEventListener("input",()=>update(true, inp.dataset.field)));
@@ -1303,7 +1339,7 @@ function wireCalculators(root){
       delete state.calcValues[key]; saveState(); update(false);
     });
     const readBtn = box.querySelector("[data-calc-read]");
-    if(readBtn) readBtn.addEventListener("click",()=>{update(false);speakText(box.dataset.spoken||"");});
+    if(readBtn) readBtn.addEventListener("click",()=>{update(false);speakText(box.dataset.spoken||"", "calculator result");});
     update(false);
   });
 }
@@ -1473,7 +1509,7 @@ function wireBubble(root){
   }));
   root.querySelectorAll("[data-speak-entry]").forEach(b=>b.addEventListener("click",()=>{
     const entry = LIBRARY.find(e=>e.id===b.dataset.speakEntry);
-    if(entry) speakText(spokenForEntry(entry));
+    if(entry) speakText(spokenForEntry(entry), entry.title);
   }));
   root.querySelectorAll("[data-pause-speech]").forEach(b=>b.addEventListener("click",pauseResumeSpeech));
   root.querySelectorAll("[data-stop-speech]").forEach(b=>b.addEventListener("click",stopSpeech));
@@ -1501,7 +1537,7 @@ function wireBubble(root){
     if(!entry) return;
     state.lastTopicId = entry.id; saveState();
     addMessage({role:"assistant",kind:"entry",entryId:entry.id,question:entry.title,dims:null});
-    if(state.autoRead) speakText(spokenForEntry(entry));
+    if(state.autoRead) speakText(spokenForEntry(entry), entry.title);
   }));
 }
 
@@ -1637,29 +1673,116 @@ function openAskAI(question){
   openOverlay("chatgptOverlay");
 }
 
-/* Speech synthesis */
+/* Speech synthesis with dedicated control bar */
 let currentUtterance = null;
-function speakText(text){
+let speechText = "";
+let speechTitle = "";
+let speechCharIndex = 0;
+let speechPaused = false;
+let speechFallbackPaused = false;
+let speechGeneration = 0;
+function setAudioStatus(status, detail){
+  const bar = $("audioBar"); if(!bar) return;
+  bar.classList.add("open");
+  bar.classList.toggle("playing", status==="playing");
+  $("audioStatus").textContent = detail || status;
+  $("audioPauseBtn").classList.toggle("hidden", status!=="playing");
+  $("audioResumeBtn").classList.toggle("hidden", status!=="paused");
+  const speed = $("audioSpeed");
+  if(speed) speed.value = String(Number(state.voiceRate)||1);
+}
+function hideAudioBar(){
+  const bar = $("audioBar"); if(!bar) return;
+  bar.classList.remove("open","playing");
+}
+function speakFrom(text, startIndex, title){
   if(!("speechSynthesis" in window)){
-    alert("Read aloud is not supported in this browser. Try Chrome, Edge, or Safari.");
+    alert("Read aloud is not supported in this browser. Try Chrome, Edge, or Safari, or read the answer on screen.");
     return;
   }
-  stopSpeech();
-  const clean = String(text||"").replace(/https?:\/\/\S+/g,"").replace(/\s+/g," ").trim();
-  if(!clean) return;
-  currentUtterance = new SpeechSynthesisUtterance(clean);
-  currentUtterance.rate = Number(state.voiceRate)||1;
+  const generation = ++speechGeneration;
+  speechSynthesis.cancel();
+  speechText = String(text||"").replace(/https?:\/\/\S+/g,"").replace(/\s+/g," ").trim();
+  if(title) speechTitle = title;
+  speechCharIndex = Math.max(0, Math.min(startIndex||0, speechText.length));
+  const remaining = speechText.slice(speechCharIndex).trim();
+  if(!remaining){ hideAudioBar(); return; }
+  const utterance = new SpeechSynthesisUtterance(remaining);
+  currentUtterance = utterance;
+  utterance.rate = Number(state.voiceRate)||1;
   const voice = speechSynthesis.getVoices().find(v=>v.voiceURI===state.voiceURI);
-  if(voice) currentUtterance.voice = voice;
-  speechSynthesis.speak(currentUtterance);
+  if(voice) utterance.voice = voice;
+  utterance.onboundary = e=>{
+    if(generation!==speechGeneration) return;
+    if(typeof e.charIndex==="number") speechCharIndex = Math.min(speechText.length, (startIndex||0)+e.charIndex);
+  };
+  utterance.onend = ()=>{
+    if(generation!==speechGeneration) return;
+    speechPaused=false; speechFallbackPaused=false; speechCharIndex=0; currentUtterance=null;
+    setAudioStatus("finished","Finished reading" + (speechTitle ? ": "+speechTitle : ""));
+    setTimeout(()=>{ if(generation===speechGeneration) hideAudioBar(); }, 2500);
+  };
+  utterance.onerror = e=>{
+    if(generation!==speechGeneration) return;
+    if(e.error==="canceled" || e.error==="interrupted") return;
+    speechPaused=false; currentUtterance=null;
+    setAudioStatus("error","Read aloud stopped. Tap Restart to try again.");
+  };
+  speechPaused=false; speechFallbackPaused=false;
+  setAudioStatus("playing","Reading aloud" + (speechTitle ? ": "+speechTitle : ""));
+  speechSynthesis.speak(utterance);
+}
+function speakText(text, title){
+  speakFrom(text, 0, title || "answer");
+}
+function pauseSpeech(){
+  if(!("speechSynthesis" in window) || !speechText) return;
+  if(speechSynthesis.speaking && !speechSynthesis.paused){
+    speechSynthesis.pause();
+    setTimeout(()=>{
+      if(speechSynthesis.paused){
+        speechPaused=true; speechFallbackPaused=false;
+        setAudioStatus("paused","Paused. Tap Resume to continue where you left off.");
+      } else if(speechSynthesis.speaking){
+        // Browser did not reliably pause: cancel and remember position.
+        speechGeneration++;
+        speechSynthesis.cancel();
+        speechPaused=true; speechFallbackPaused=true; currentUtterance=null;
+        setAudioStatus("paused","Paused. Tap Resume to continue from where you left off.");
+      }
+    }, 350);
+  }
+}
+function resumeSpeech(){
+  if(!("speechSynthesis" in window) || !speechText) return;
+  if(speechFallbackPaused){
+    speakFrom(speechText, speechCharIndex, speechTitle);
+  } else if(speechSynthesis.paused){
+    speechSynthesis.resume();
+    speechPaused=false;
+    setAudioStatus("playing","Reading aloud" + (speechTitle ? ": "+speechTitle : ""));
+    setTimeout(()=>{
+      if(speechSynthesis.paused && speechText){
+        speechGeneration++; speechSynthesis.cancel();
+        speakFrom(speechText, speechCharIndex, speechTitle);
+      }
+    }, 500);
+  } else if(speechPaused){
+    speakFrom(speechText, speechCharIndex, speechTitle);
+  }
 }
 function pauseResumeSpeech(){
-  if(!("speechSynthesis" in window)) return;
-  if(speechSynthesis.speaking && !speechSynthesis.paused) speechSynthesis.pause();
-  else if(speechSynthesis.paused) speechSynthesis.resume();
+  if(speechPaused || ("speechSynthesis" in window && speechSynthesis.paused)) resumeSpeech();
+  else pauseSpeech();
 }
 function stopSpeech(){
+  speechGeneration++;
   if("speechSynthesis" in window) speechSynthesis.cancel();
+  speechPaused=false; speechFallbackPaused=false; speechCharIndex=0; currentUtterance=null;
+  hideAudioBar();
+}
+function restartSpeech(){
+  if(speechText) speakFrom(speechText, 0, speechTitle);
 }
 function populateVoices(){
   if(!("speechSynthesis" in window)) return;
@@ -1676,6 +1799,20 @@ if("speechSynthesis" in window){
 
 /* Microphone: native browser speech recognition, never continuous */
 let recognition = null, listening = false;
+$("audioPauseBtn").addEventListener("click",pauseSpeech);
+$("audioResumeBtn").addEventListener("click",resumeSpeech);
+$("audioStopBtn").addEventListener("click",stopSpeech);
+$("audioRestartBtn").addEventListener("click",restartSpeech);
+$("audioCloseBtn").addEventListener("click",stopSpeech);
+$("audioSpeed").addEventListener("change",e=>{
+  state.voiceRate = Number(e.target.value)||1; saveState();
+  const vs=$("voiceRate"); if(vs){vs.value=String(state.voiceRate); $("voiceRateLabel").textContent=Number(state.voiceRate).toFixed(1)+"x";}
+  if(speechText && (speechPaused || ("speechSynthesis" in window && (speechSynthesis.speaking||speechSynthesis.paused)))){
+    const wasPaused = speechPaused;
+    speakFrom(speechText, speechCharIndex, speechTitle);
+    if(wasPaused) setTimeout(pauseSpeech, 250);
+  }
+});
 function setupMic(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const btn = $("micBtn");
@@ -1793,7 +1930,7 @@ function renderTopics(filter){
     closeOverlay("researchOverlay");
     state.lastTopicId = entry.id; saveState();
     addMessage({role:"assistant",kind:"entry",entryId:entry.id,question:entry.title,dims:null});
-    if(state.autoRead) speakText(spokenForEntry(entry));
+    if(state.autoRead) speakText(spokenForEntry(entry), entry.title);
   }));
 }
 $("researchSearch").addEventListener("input",e=>renderTopics(e.target.value));
