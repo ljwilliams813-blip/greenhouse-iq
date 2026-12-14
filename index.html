@@ -38,7 +38,7 @@ a{color:var(--accent-text);text-decoration:underline;text-underline-offset:2px}
 .icon-btn:hover{background:rgba(255,255,255,.18)}
 main{max-width:920px;margin:0 auto;padding:18px 14px 150px}
 .hero{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:16px}
-.hero-art{display:block;width:100%;height:auto}
+.hero-art{display:block;width:100%;height:clamp(170px,30vw,300px);object-fit:cover;object-position:center}
 .hero-body{padding:20px 22px 22px}
 .hero h2{font-family:Georgia,"Times New Roman",serif;font-size:32px;line-height:1.12;margin:4px 0 8px;color:var(--ink)}
 .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-text);font-weight:700}
@@ -242,34 +242,7 @@ button:disabled{opacity:.55;cursor:not-allowed;text-decoration:line-through}
 
 <main>
   <section class="hero" aria-label="Welcome">
-    <svg class="hero-art" viewBox="0 0 920 300" role="img" aria-label="Illustration of a greenhouse with plants inside">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#dcebd2"/><stop offset="1" stop-color="#f6f0dc"/>
-        </linearGradient>
-        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#ffffff" stop-opacity=".72"/><stop offset="1" stop-color="#bcd6ae" stop-opacity=".38"/>
-        </linearGradient>
-      </defs>
-      <rect width="920" height="300" fill="url(#sky)"/>
-      <circle cx="792" cy="58" r="34" fill="#e8c96a" opacity=".9"/>
-      <path d="M0 258 Q180 222 360 250 T920 242 V300 H0Z" fill="#8fae8b"/>
-      <path d="M0 276 Q240 248 520 270 T920 264 V300 H0Z" fill="#5d8260"/>
-      <g stroke="#1e3d24" stroke-width="5" fill="url(#glass)">
-        <path d="M250 258V132L460 52l210 80v126Z"/>
-        <path d="M250 132h420M355 92v166M460 52v206M565 92v166M250 196h420" fill="none" stroke-width="3.5"/>
-      </g>
-      <path d="M418 258v-72a42 42 0 0 1 84 0v72Z" fill="#f6f0dc" stroke="#1e3d24" stroke-width="4"/>
-      <g fill="#2e6b34">
-        <path d="M300 258c0-34 8-52 26-68 2 24-6 48-26 68zm34 0c-4-28 2-48 18-64 6 24 0 46-18 64z"/>
-        <path d="M586 258c0-38 10-58 30-76 2 28-8 54-30 76zm38 0c-4-30 4-52 22-70 6 26-2 50-22 70z"/>
-      </g>
-      <g fill="#3f7d45">
-        <ellipse cx="170" cy="238" rx="58" ry="30"/><ellipse cx="760" cy="236" rx="66" ry="34"/>
-      </g>
-      <rect x="288" y="252" width="72" height="10" rx="4" fill="#7a5a36"/>
-      <rect x="574" y="252" width="84" height="10" rx="4" fill="#7a5a36"/>
-    </svg>
+    <img class="hero-art" src="images/hero-greenhouse.jpg" width="1200" height="400" alt="Large high-ceiling glass greenhouse interior with green crop rows in natural daylight" fetchpriority="high" decoding="async">
     <div class="hero-body">
       <div class="eyebrow">Your personal greenhouse research companion</div>
       <h2 id="greeting">Let's build your greenhouse.</h2>
@@ -1686,8 +1659,8 @@ function setAudioStatus(status, detail){
   bar.classList.add("open");
   bar.classList.toggle("playing", status==="playing");
   $("audioStatus").textContent = detail || status;
-  $("audioPauseBtn").classList.toggle("hidden", status!=="playing");
-  $("audioResumeBtn").classList.toggle("hidden", status!=="paused");
+  $("audioPauseBtn").disabled = status!=="playing";
+  $("audioResumeBtn").disabled = status!=="paused";
   const speed = $("audioSpeed");
   if(speed) speed.value = String(Number(state.voiceRate)||1);
 }

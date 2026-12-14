@@ -37,3 +37,8 @@ Reference photographs sourced from Wikimedia Commons under the licenses listed b
 - **environmental-controller.jpg** (674x507, 22 KB): Substitution: a touch-screen programmable thermostat control panel, shown because no verified greenhouse climate controller photo was found in the reusable sources searched. Photo: Flarn2006 / Wikimedia Commons, CC BY-SA 3.0.
 - **sensors.jpg** (900x1200, 71 KB): A THS-3 relative humidity and air temperature sensor in a white louvered radiation shield at a weather station. Photo: Famartin / Wikimedia Commons, CC BY-SA 4.0.
 - **irrigation.jpg** (900x600, 59 KB): Close-up of a drip irrigation emitter releasing a drop over expanded clay and rockwool growing media. Photo: Alan.ca / Wikimedia Commons, Public domain.
+
+Hero image: images/hero-greenhouse.jpg is an AI-generated
+photorealistic greenhouse image created for this project,
+optimized to 1200px wide. It is a design image, not a
+photograph of a real facility.
